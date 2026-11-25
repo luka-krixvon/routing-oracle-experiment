@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://anonymous.invalid/routing-oracle/schemas/release_policy_v1.schema.json",
+  "title": "Anonymous release scanner policy v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "policy_id",
+    "forbidden_literals",
+    "forbidden_path_components",
+    "forbidden_path_fragments",
+    "private_review_markers"
+  ],
+  "properties": {
+    "schema_version": {"const": "routing-oracle.release-policy.v1"},
+    "policy_id": {"$ref": "#/$defs/id"},
+    "forbidden_literals": {"$ref": "#/$defs/stringList"},
+    "forbidden_path_components": {"$ref": "#/$defs/stringList"},
+    "forbidden_path_fragments": {"$ref": "#/$defs/stringList"},
+    "private_review_markers": {"$ref": "#/$defs/stringList"}
+  },
+  "$defs": {
+    "id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9._-]*$"},
+    "stringList": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {"type": "string", "minLength": 1}
+    }
+  }
+}

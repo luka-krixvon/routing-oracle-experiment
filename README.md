@@ -2,12 +2,12 @@
 
 ## Coupling, Scorer Choice, and Single-Commit Ceilings
 
-**Current manuscript and evidence: 27 September 2026.** The revised anonymous
-manuscript was submitted to TMLR on this date and remains **under review, not
-accepted**. This repository provides the corresponding author-named preprint
-and numerical evidence. An [arXiv replacement](https://arxiv.org/abs/2607.03436)
-has been **submitted but not yet publicly announced by arXiv**; this page
-does not claim that arXiv v3 is publicly available.
+**Accepted at TMLR with minor revision (25 November 2026).** The final
+(camera-ready) version is forthcoming; until it is published, the dated
+27 September 2026 preprint below is the current author-named manuscript.
+The [arXiv record](https://arxiv.org/abs/2607.03436) now shows the replacement
+(v3). **Release v2.0.0 adds the analysis implementation** that produced the
+paper's numbers, in [`release_analysis/`](release_analysis/).
 
 > **Start with the dated materials below.** The top-level `src/`, `scripts/`,
 > `configs/`, `tests/`, figures, and runner scripts are preserved legacy
@@ -32,6 +32,51 @@ Preparation-time status labels and the anonymous manuscript's PDF binding
 inside that ZIP describe the archived submission package, not the current
 author-named PDF. Use the dated release notes and outer checksums for the
 public artifacts.
+
+## Analysis source (v2.0.0)
+
+[`release_analysis/`](release_analysis/) is the fixed-tensor analysis
+implementation used for the paper: the tree that passed the pre-execution
+review and produced the canonical Run-A results, with one post-review change.
+Two internal identifiers (a local account name and a host name) were removed
+from the identity-scanner denylist `release/release_policy_v1.json`, and that
+file's entry in the 72-entry source manifest
+(`release/source_manifest_v1.json`, SHA-256
+`8c43e2a8d40e5ba762b6a0f37a47e52b35225bbc90334ffbc81b67827968f909`)
+was updated. The other 71 files are byte-identical to the reviewed tree. The
+canonical results still record the reviewed manifest (SHA-256
+`95a01ca64684e57edcfcd8d892686a86ee1086d822681ff815e4e7d8efb39fe6`), which
+differs from the shipped manifest only in that entry. The directory also
+contains the frozen input views, the canonical results (`results/run-a`) and a
+pinned container
+(`Dockerfile`, hash-locked `requirements.lock`, Python 3.12).
+
+Checks that anyone can run (verified for this release on Linux, x86-64):
+
+```bash
+cd release_analysis
+docker build --platform linux/amd64 -t routing-oracle-audit .
+# full test suite (190 tests)
+docker run --rm --network none --read-only --tmpfs /tmp \
+  -v "$PWD":/workspace/release_analysis:ro --entrypoint python routing-oracle-audit \
+  -I -B -c "import sys; sys.path.insert(0, '/workspace/release_analysis/src'); import pytest; raise SystemExit(pytest.main(['-q', '-p', 'no:cacheprovider']))"
+# verify that all 72 source files match the shipped manifest
+docker run --rm --network none --read-only --tmpfs /tmp \
+  -v "$PWD":/workspace/release_analysis:ro routing-oracle-audit validate-candidate
+```
+
+The formal `run`, `verify-output` and `compare-outputs` commands are
+fail-closed: they also require the private review snapshot, review report
+and authorization receipt held in the operator record, so third parties
+cannot execute them. Before the denylist change above, the author re-ran
+`verify-output` on the reviewed tree, which recomputes every canonical output
+from the frozen tensors; it returned `AUTHORIZED_RECOMPUTATION_VERIFIED`.
+Because the shipped manifest now differs from the reviewed one, these
+authorization-bound commands no longer accept the shipped tree. The frozen tensors are public,
+so the reported numbers can also be recomputed independently.
+`release_analysis/LICENSE.anonymous` is the reviewed copy of the MIT license
+with the anonymous copyright line used during double-blind review; the
+repository [LICENSE](LICENSE) applies to the released code.
 
 ## What the current paper contributes
 
@@ -76,12 +121,13 @@ contracts, canonical Run-A results, hash records, separate revision outputs,
 and aggregate human-check material. These support independent checks of
 reported score-tensor-to-result arithmetic and evidence bindings.
 
-This is **not a complete end-to-end reproducibility release**. It does not
-provide the full analysis implementation, internal release-control files,
-historical raw model responses, a runtime environment, or a reusable
-generation-to-scoring-to-analysis pipeline. The LaTeX source ZIP builds the
-manuscript; it does not fill these implementation gaps. The preserved
-top-level legacy code is not a substitute.
+Release v2.0.0 adds the analysis implementation, its tests and a pinned
+runtime environment (see [Analysis source](#analysis-source-v200)). It is
+still **not a complete end-to-end reproducibility release**: it does not
+provide the private review and authorization records, historical raw model
+responses, or a reusable generation-to-scoring pipeline. The LaTeX source
+ZIP builds the manuscript. The preserved top-level legacy code is not a
+substitute for `release_analysis/`.
 
 Individual human returns, explanations, participant identities, and consent
 records are not publicly released. Only aggregate counts, documentation,
@@ -101,20 +147,19 @@ as documentation for the September 2026 manuscript.
 
 ## Citation
 
-Please cite the dated preprint for the current manuscript:
-
 > Teng-Ruei Chen. 2026. *What Does a Routing Oracle Measure Under Stochastic
 > Decoding? Coupling, Scorer Choice, and Single-Commit Ceilings.*
-> Preprint, 27 September 2026. Under review.
+> Transactions on Machine Learning Research. Accepted with minor revision;
+> final version forthcoming. https://openreview.net/forum?id=4AcZwTNDJq
 
-[CITATION.cff](CITATION.cff) points to this dated GitHub preprint.
-The [arXiv record](https://arxiv.org/abs/2607.03436) remains the preprint-series
-entry. Its replacement has been submitted but not yet publicly announced
-by arXiv; the citation above continues to identify the dated GitHub preprint.
+[CITATION.cff](CITATION.cff) carries the same reference. The
+[arXiv record](https://arxiv.org/abs/2607.03436) remains the preprint-series
+entry.
 
 ## Licensing
 
-The existing [MIT license](LICENSE) covers the repository's legacy code;
-it is not a blanket license for the manuscript, evidence, model weights,
-or third-party benchmark content. This update does not relicense
+The [MIT license](LICENSE) covers the repository's code, including the
+legacy code and the analysis implementation in `release_analysis/`; it is
+not a blanket license for the manuscript, evidence, model weights, or
+third-party benchmark content. This update does not relicense
 third-party material. Applicable upstream rights and terms remain in force.

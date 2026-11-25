@@ -1,0 +1,167 @@
+{
+  "$schema": "../schemas/source_bindings_v1.schema.json",
+  "schema_version": "routing-oracle.source-bindings.v1",
+  "binding_id": "routing-oracle-archived-source-bindings-v1",
+  "analysis_contract_id": "routing-oracle-fixed-tensor-audit-v1",
+  "sources": [
+    {
+      "logical_source_id": "gsm8k_rescore_tensor_v2",
+      "benchmark_id": "gsm8k",
+      "expected_file_sha256": "9951b0cd9f49b214fafb3995207fcaa79411cb090eab6090558ae01720ef9f88",
+      "evidence_summary_sha256": "21e44a381c72d39cd784967a25d5332fa85275beee7844fe6c6558507fd2f3cd",
+      "source_axis_order": ["query", "model", "draw"],
+      "source_model_ids_array": "models",
+      "source_query_ids_array": "ids",
+      "source_draw_identity": "implicit_stored_axis_positions_0_to_29",
+      "output_view_id": "gsm8k_fixed_tensor_v1",
+      "output_path_relative_to_input_root": "scorer_channels/gsm8k_fixed_tensor_v1.npz",
+      "raw_response_source_sha256": "53801528f0c98dbf974027d62f9b5a5bea93c8362cd76ccd294539a249066167",
+      "channels": [
+        {
+          "channel_id": "gsm8k_v2",
+          "source_array_name": "b_v2",
+          "output_array_name": "b_v2",
+          "scorer_policy_id": "gsm8k-semantic-final-v2-postoutput-developed",
+          "selection_basis": "documented_scorer_audit_post_output_developed",
+          "audit_status": "retained_with_disclosure",
+          "fingerprint_components": {
+            "extraction_child_sha256": "9013c7d684316240304919e3a38e5d60b30d58f460652e2468317fa2d8a00e1f",
+            "scorer_sha256": "32c88bc4f1a3f08b6ee05ae14b3fbbeba99d99ab6fd1807c743aa13b938b4dd8",
+            "mode": "v2"
+          }
+        },
+        {
+          "channel_id": "gsm8k_v1",
+          "source_array_name": "b_v1",
+          "output_array_name": "b_v1",
+          "scorer_policy_id": "gsm8k-marker-exact-v1",
+          "selection_basis": "retained_sensitivity_channel",
+          "audit_status": "retained_sensitivity",
+          "fingerprint_components": {
+            "extraction_child_sha256": "9013c7d684316240304919e3a38e5d60b30d58f460652e2468317fa2d8a00e1f",
+            "scorer_sha256": "3db88c0c27158664e86530376da643c5c2f9b482c0f32b47d5f002c02d1008c1",
+            "mode": "v1-primary"
+          }
+        },
+        {
+          "channel_id": "gsm8k_legacy",
+          "source_array_name": "b_legacy",
+          "output_array_name": "b_legacy",
+          "scorer_policy_id": "routing-oracle-legacy-lexical-v1",
+          "selection_basis": "retained_sensitivity_channel",
+          "audit_status": "retained_sensitivity",
+          "fingerprint_components": {
+            "extraction_child_sha256": "9013c7d684316240304919e3a38e5d60b30d58f460652e2468317fa2d8a00e1f",
+            "scorer_sha256": "3db88c0c27158664e86530376da643c5c2f9b482c0f32b47d5f002c02d1008c1",
+            "mode": "legacy"
+          }
+        }
+      ]
+    },
+    {
+      "logical_source_id": "math500_core_rescore_tensor_v1",
+      "benchmark_id": "math500",
+      "expected_file_sha256": "7108f22cb7e73ff4bb80714de63857c4d1be4e684076b838ce2031de5504ccfb",
+      "evidence_summary_sha256": "cb4c30961cecf8b90da2b945971e80fe9cbfa8089533c88e5dfa77f811b18649",
+      "source_axis_order": ["model", "query", "draw"],
+      "source_model_ids_array": "model_names",
+      "source_query_ids_array": "ids",
+      "source_draw_identity": "implicit_stored_axis_positions_0_to_29",
+      "output_view_id": "math500_fixed_tensor_v1",
+      "output_path_relative_to_input_root": "scorer_channels/math500_fixed_tensor_v1.npz",
+      "raw_response_source_sha256": "81d6c8072c3abdfd5ecad2cbc97a1006fed6bd3893be4848e7df1a6958329104",
+      "channels": [
+        {
+          "channel_id": "math500_mathverify",
+          "source_array_name": "primary",
+          "output_array_name": "b_mathverify",
+          "scorer_policy_id": "math500-mathverify-boxed-v2",
+          "selection_basis": "documented_symbolic_scorer_semantics",
+          "audit_status": "retained_with_disclosure",
+          "fingerprint_components": {
+            "math_verify_version": "0.9.0",
+            "math_verify_source_manifest_sha256": "a005d8814bb35a1e3d14a4ab29f159e817fe67262b3bd31332fa7650bf618174",
+            "rescore_driver_sha256": "45c83fac6fa6e5c8e5597ddc040bd0d8613ba265b8862fa0751cc36ebf13da70",
+            "scorer_wrapper_sha256": "be6fdf1aeae89eb41cdb511b1c19cac672160785cb80ade7bea4c09153b20a48"
+          }
+        },
+        {
+          "channel_id": "math500_legacy",
+          "source_array_name": "legacy",
+          "output_array_name": "b_legacy",
+          "scorer_policy_id": "routing-oracle-legacy-math-lexical-v1",
+          "selection_basis": "retained_sensitivity_channel",
+          "audit_status": "retained_sensitivity",
+          "fingerprint_components": {
+            "legacy_scorer_sha256": "cf5137aca2d885b0de65e45c0f3227e48112239416b0effcdab4e95df5312221",
+            "rescore_driver_sha256": "45c83fac6fa6e5c8e5597ddc040bd0d8613ba265b8862fa0751cc36ebf13da70",
+            "mode": "legacy"
+          }
+        }
+      ]
+    },
+    {
+      "logical_source_id": "gpqa_rescore_tensor_v2",
+      "benchmark_id": "gpqa_diamond",
+      "expected_file_sha256": "c3f18c96d5145c1966bff85028ccf8322d6a475086c28062de0a7e7146585d73",
+      "evidence_summary_sha256": "a759ac0ad867cf10add3d290474845f4cab8c947f990c62fa2a7c8b61c053771",
+      "source_axis_order": ["query", "model", "draw"],
+      "source_model_ids_array": "models",
+      "source_query_ids_array": "ids",
+      "source_draw_identity": "implicit_stored_axis_positions_0_to_29",
+      "output_view_id": "gpqa_diamond_fixed_tensor_v1",
+      "output_path_relative_to_input_root": "scorer_channels/gpqa_diamond_fixed_tensor_v1.npz",
+      "raw_response_source_sha256": "6b45e33fb356ab2b2387b579abe88b1c70d6ae64191cb8b053d8ef959c798e64",
+      "channels": [
+        {
+          "channel_id": "gpqa_v2",
+          "source_array_name": "b_v2",
+          "output_array_name": "b_v2",
+          "scorer_policy_id": "gpqa-endorsed-choice-v2-postoutput-developed",
+          "selection_basis": "documented_scorer_audit_post_output_developed",
+          "audit_status": "retained_with_disclosure",
+          "fingerprint_components": {
+            "extraction_child_sha256": "9013c7d684316240304919e3a38e5d60b30d58f460652e2468317fa2d8a00e1f",
+            "scorer_sha256": "32c88bc4f1a3f08b6ee05ae14b3fbbeba99d99ab6fd1807c743aa13b938b4dd8",
+            "mode": "v2"
+          }
+        },
+        {
+          "channel_id": "gpqa_v1",
+          "source_array_name": "b_v1",
+          "output_array_name": "b_v1",
+          "scorer_policy_id": "gpqa-final-choice-v1",
+          "selection_basis": "retained_sensitivity_channel",
+          "audit_status": "retained_sensitivity",
+          "fingerprint_components": {
+            "extraction_child_sha256": "9013c7d684316240304919e3a38e5d60b30d58f460652e2468317fa2d8a00e1f",
+            "scorer_sha256": "3db88c0c27158664e86530376da643c5c2f9b482c0f32b47d5f002c02d1008c1",
+            "mode": "v1-primary"
+          }
+        },
+        {
+          "channel_id": "gpqa_legacy",
+          "source_array_name": "b_legacy",
+          "output_array_name": "b_legacy",
+          "scorer_policy_id": "routing-oracle-legacy-lexical-v1",
+          "selection_basis": "retained_sensitivity_channel",
+          "audit_status": "retained_sensitivity",
+          "fingerprint_components": {
+            "extraction_child_sha256": "9013c7d684316240304919e3a38e5d60b30d58f460652e2468317fa2d8a00e1f",
+            "scorer_sha256": "3db88c0c27158664e86530376da643c5c2f9b482c0f32b47d5f002c02d1008c1",
+            "mode": "legacy"
+          }
+        }
+      ]
+    }
+  ],
+  "guards": {
+    "record_operator_source_paths": false,
+    "include_gold_arrays": false,
+    "include_raw_file_paths": false,
+    "include_status_or_extraction_text": false,
+    "require_exact_source_hash": true,
+    "require_id_derived_model_alignment": true,
+    "allow_implicit_draw_identity_only_as_engineering_index": true
+  }
+}

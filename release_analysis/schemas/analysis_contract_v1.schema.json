@@ -1,0 +1,882 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://anonymous.invalid/routing-oracle/schemas/analysis_contract_v1.schema.json",
+  "title": "Routing-oracle fixed-tensor analysis contract v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "contract_id",
+    "status",
+    "study_design",
+    "input_manifest",
+    "source_manifest",
+    "model_pool",
+    "benchmarks",
+    "estimands",
+    "coupling_contract",
+    "experiments",
+    "finite_k",
+    "named_policy",
+    "numeric_policy",
+    "output_contract",
+    "publication_guards",
+    "failure_policy",
+    "review_gate"
+  ],
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "schema_version": {
+      "const": "routing-oracle.analysis-contract.v1"
+    },
+    "contract_id": {
+      "$ref": "#/$defs/id"
+    },
+    "status": {"const": "CANDIDATE_SPECIFICATION"},
+    "study_design": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "design_type",
+        "contract_alone_authorizes_formal_results",
+        "cross_benchmark_aggregation",
+        "query_weight_policy",
+        "uncertainty_claim",
+        "canonical_tensor_layout",
+        "tensor_dtype",
+        "tensor_value_domain",
+        "historical_outcome_dependence_disclosure_required"
+      ],
+      "properties": {
+        "design_type": {
+          "const": "historical_pilot_informed_retrospective_fixed_tensor_audit"
+        },
+        "contract_alone_authorizes_formal_results": {"const": false},
+        "cross_benchmark_aggregation": {
+          "const": "forbidden"
+        },
+        "query_weight_policy": {
+          "const": "equal_within_each_benchmark"
+        },
+        "uncertainty_claim": {
+          "const": "none_descriptive_sensitivity_only"
+        },
+        "canonical_tensor_layout": {
+          "const": [
+            "model",
+            "query",
+            "draw"
+          ]
+        },
+        "tensor_dtype": {
+          "const": "uint8"
+        },
+        "tensor_value_domain": {
+          "const": [
+            0,
+            1
+          ]
+        },
+        "historical_outcome_dependence_disclosure_required": {
+          "const": true
+        }
+      }
+    },
+    "input_manifest": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "logical_path",
+        "manifest_id"
+      ],
+      "properties": {
+        "logical_path": {
+          "$ref": "#/$defs/relativePath"
+        },
+        "manifest_id": {
+          "$ref": "#/$defs/id"
+        }
+      }
+    },
+    "source_manifest": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "logical_path",
+        "manifest_id",
+        "reviewed_paths_logical_path"
+      ],
+      "properties": {
+        "logical_path": {
+          "$ref": "#/$defs/relativePath"
+        },
+        "manifest_id": {
+          "$ref": "#/$defs/id"
+        },
+        "reviewed_paths_logical_path": {
+          "$ref": "#/$defs/relativePath"
+        }
+      }
+    },
+    "model_pool": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "pool_id",
+        "canonical_model_ids",
+        "declared_provenance_groups",
+        "group_interpretation",
+        "fixed_pools",
+        "exact_subpool_enumeration",
+        "leave_one_group_out"
+      ],
+      "properties": {
+        "pool_id": {
+          "$ref": "#/$defs/id"
+        },
+        "canonical_model_ids": {
+          "$ref": "#/$defs/modelList11"
+        },
+        "declared_provenance_groups": {
+          "type": "array",
+          "minItems": 9,
+          "maxItems": 9,
+          "items": {
+            "$ref": "#/$defs/provenanceGroup"
+          }
+        },
+        "group_interpretation": {
+          "const": "declared_provenance_sensitivity_not_independent_random_families"
+        },
+        "fixed_pools": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "items": {
+            "$ref": "#/$defs/fixedPool"
+          }
+        },
+        "exact_subpool_enumeration": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "enabled",
+            "ordering",
+            "expected_count",
+            "stratify_summary_by_pool_size",
+            "subset_spread_is_inference"
+          ],
+          "properties": {
+            "enabled": {
+              "const": true
+            },
+            "ordering": {
+              "const": "ascending_nonzero_bitmask_over_canonical_model_ids"
+            },
+            "expected_count": {
+              "const": 2047
+            },
+            "stratify_summary_by_pool_size": {
+              "const": true
+            },
+            "subset_spread_is_inference": {
+              "const": false
+            }
+          }
+        },
+        "leave_one_group_out": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "enabled",
+            "group_order"
+          ],
+          "properties": {
+            "enabled": {
+              "const": true
+            },
+            "group_order": {
+              "type": "array",
+              "minItems": 9,
+              "maxItems": 9,
+              "uniqueItems": true,
+              "items": {
+                "$ref": "#/$defs/id"
+              }
+            }
+          }
+        }
+      }
+    },
+    "benchmarks": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": {
+        "$ref": "#/$defs/benchmark"
+      }
+    },
+    "estimands": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "primary_result_name",
+        "cell_marginal_estimator",
+        "product_union_formula",
+        "single_commit_ceiling_formula",
+        "absolute_premium_formula",
+        "query_aggregation",
+        "units",
+        "population_inference",
+        "cross_benchmark_average"
+      ],
+      "properties": {
+        "primary_result_name": {
+          "const": "fixed_benchmark_empirical_product_coupling_single_draw_union_premium"
+        },
+        "cell_marginal_estimator": {
+          "const": "mean_binary_outcome_over_selected_draw_ids"
+        },
+        "product_union_formula": {
+          "const": "1-product_m(1-p_hat_im)"
+        },
+        "single_commit_ceiling_formula": {
+          "const": "max_m(p_hat_im)"
+        },
+        "absolute_premium_formula": {
+          "const": "product_union_plugin-single_commit_ceiling_plugin"
+        },
+        "query_aggregation": {
+          "const": "equal_weight_mean_within_benchmark"
+        },
+        "units": {
+          "const": "absolute_probability_points"
+        },
+        "population_inference": {
+          "const": "none"
+        },
+        "cross_benchmark_average": {
+          "const": "forbidden"
+        }
+      }
+    },
+    "coupling_contract": {
+      "$ref": "#/$defs/couplingContract"
+    },
+    "experiments": {
+      "type": "array",
+      "minItems": 7,
+      "maxItems": 7,
+      "items": {
+        "$ref": "#/$defs/experiment"
+      }
+    },
+    "finite_k": {
+      "$ref": "#/$defs/finiteK"
+    },
+    "named_policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "enabled",
+        "status",
+        "reason",
+        "forbidden_output_fields",
+        "activation_requires_new_contract"
+      ],
+      "properties": {
+        "enabled": {
+          "const": false
+        },
+        "status": {
+          "const": "UNAVAILABLE"
+        },
+        "reason": {
+          "$ref": "#/$defs/id"
+        },
+        "forbidden_output_fields": {
+          "type": "array",
+          "minItems": 6,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/id"
+          }
+        },
+        "activation_requires_new_contract": {
+          "const": true
+        }
+      }
+    },
+    "numeric_policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "float_type",
+        "scientific_invariant_tolerance",
+        "negative_roundoff_canonicalization_interval",
+        "nonfinite_values_allowed",
+        "json_allow_nan",
+        "silent_clipping_allowed"
+      ],
+      "properties": {
+        "float_type": {
+          "const": "float64"
+        },
+        "scientific_invariant_tolerance": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 1e-9
+        },
+        "negative_roundoff_canonicalization_interval": {
+          "type": "array",
+          "prefixItems": [
+            {
+              "type": "number",
+              "maximum": 0
+            },
+            {
+              "const": 0
+            }
+          ],
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "nonfinite_values_allowed": {
+          "const": false
+        },
+        "json_allow_nan": {
+          "const": false
+        },
+        "silent_clipping_allowed": {
+          "const": false
+        }
+      }
+    },
+    "output_contract": {
+      "$ref": "#/$defs/outputContract"
+    },
+    "publication_guards": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "allowed_primary_units",
+        "all_retained_scorers_required",
+        "historical_pilot_disclosure_required",
+        "forbidden_claim_ids"
+      ],
+      "properties": {
+        "allowed_primary_units": {
+          "const": "absolute_probability_points"
+        },
+        "all_retained_scorers_required": {
+          "const": true
+        },
+        "historical_pilot_disclosure_required": {
+          "const": true
+        },
+        "forbidden_claim_ids": {
+          "type": "array",
+          "minItems": 10,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/id"
+          }
+        }
+      }
+    },
+    "failure_policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "mode",
+        "auto_discovery",
+        "silent_axis_reorder",
+        "silent_cast",
+        "silent_drop_or_imputation",
+        "stale_cache_fallback",
+        "partial_scientific_output",
+        "success_stderr_must_be_empty",
+        "failure_exit_must_be_nonzero"
+      ],
+      "properties": {
+        "mode": {
+          "const": "fail_closed"
+        },
+        "auto_discovery": {
+          "const": false
+        },
+        "silent_axis_reorder": {
+          "const": false
+        },
+        "silent_cast": {
+          "const": false
+        },
+        "silent_drop_or_imputation": {
+          "const": false
+        },
+        "stale_cache_fallback": {
+          "const": false
+        },
+        "partial_scientific_output": {
+          "const": false
+        },
+        "success_stderr_must_be_empty": {
+          "const": true
+        },
+        "failure_exit_must_be_nonzero": {
+          "const": true
+        }
+      }
+    },
+    "review_gate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "authorization_mode",
+        "authorization_receipt_required",
+        "contract_mutation_after_snapshot",
+        "required_external_review_verdict",
+        "formal_results_present_in_review_snapshot"
+      ],
+      "properties": {
+        "authorization_mode": {
+          "const": "external_hash_bound_review_authorization_v1"
+        },
+        "authorization_receipt_required": {"const": true},
+        "contract_mutation_after_snapshot": {"const": "forbidden"},
+        "required_external_review_verdict": {
+          "const": "READY_FOR_VM"
+        },
+        "formal_results_present_in_review_snapshot": {"const": false}
+      }
+    }
+  },
+  "$defs": {
+    "id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "relativePath": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^(?!/)(?!.*(?:^|/)\\.\\.(?:/|$))(?!.*\\\\)(?!.*[\\u0000-\\u001f\\u007f])[^\\s]+$"
+    },
+    "modelList": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/id"
+      }
+    },
+    "modelList11": {
+      "type": "array",
+      "minItems": 11,
+      "maxItems": 11,
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/id"
+      }
+    },
+    "provenanceGroup": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "group_id",
+        "model_ids"
+      ],
+      "properties": {
+        "group_id": {
+          "$ref": "#/$defs/id"
+        },
+        "model_ids": {
+          "$ref": "#/$defs/modelList"
+        }
+      }
+    },
+    "fixedPool": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "pool_id",
+        "selection_rule",
+        "model_ids"
+      ],
+      "properties": {
+        "pool_id": {
+          "$ref": "#/$defs/id"
+        },
+        "selection_rule": {
+          "$ref": "#/$defs/id"
+        },
+        "model_ids": {
+          "$ref": "#/$defs/modelList"
+        }
+      }
+    },
+    "scorerChannel": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "channel_id",
+        "array_name",
+        "scorer_policy_id",
+        "role"
+      ],
+      "properties": {
+        "channel_id": {
+          "$ref": "#/$defs/id"
+        },
+        "array_name": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]*$"
+        },
+        "scorer_policy_id": {
+          "$ref": "#/$defs/id"
+        },
+        "role": {
+          "enum": [
+            "audited_candidate",
+            "audited_candidate_post_output_developed",
+            "sensitivity"
+          ]
+        }
+      }
+    },
+    "benchmark": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "benchmark_id",
+        "query_count",
+        "draw_count",
+        "query_weights",
+        "input_view_id",
+        "retained_scorer_channels",
+        "display_channel_id",
+        "reporting_rule",
+        "same_raw_response_identity_required"
+      ],
+      "properties": {
+        "benchmark_id": {
+          "enum": [
+            "gsm8k",
+            "math500",
+            "gpqa_diamond"
+          ]
+        },
+        "query_count": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "draw_count": {
+          "const": 30
+        },
+        "query_weights": {
+          "const": "equal"
+        },
+        "input_view_id": {
+          "$ref": "#/$defs/id"
+        },
+        "retained_scorer_channels": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 3,
+          "items": {
+            "$ref": "#/$defs/scorerChannel"
+          }
+        },
+        "display_channel_id": {
+          "$ref": "#/$defs/id"
+        },
+        "reporting_rule": {
+          "const": "report_every_retained_channel_and_full_range_no_cross_channel_average"
+        },
+        "same_raw_response_identity_required": {
+          "const": true
+        }
+      }
+    },
+    "couplingContract": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "product",
+        "frechet",
+        "paired_index"
+      ],
+      "properties": {
+        "product": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "coupling_id",
+            "role",
+            "actual_coupling_claim_allowed"
+          ],
+          "properties": {
+            "coupling_id": {
+              "const": "independent_product_of_empirical_marginals"
+            },
+            "role": {
+              "const": "named_counterfactual_reference"
+            },
+            "actual_coupling_claim_allowed": {
+              "const": false
+            }
+          }
+        },
+        "frechet": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "union_lower_formula",
+            "union_upper_formula",
+            "premium_lower",
+            "report_identification_width"
+          ],
+          "properties": {
+            "union_lower_formula": {
+              "const": "max_m(p_hat_im)"
+            },
+            "union_upper_formula": {
+              "const": "min(1,sum_m(p_hat_im))"
+            },
+            "premium_lower": {
+              "const": 0
+            },
+            "report_identification_width": {
+              "const": true
+            }
+          }
+        },
+        "paired_index": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "coupling_id",
+            "formula",
+            "role",
+            "independence_claim_allowed",
+            "natural_coupling_claim_allowed"
+          ],
+          "properties": {
+            "coupling_id": {
+              "const": "archived_same_draw_index_engineering_pairing"
+            },
+            "formula": {
+              "const": "mean_j(max_m(B_imj))"
+            },
+            "role": {
+              "const": "descriptive_diagnostic_only"
+            },
+            "independence_claim_allowed": {
+              "const": false
+            },
+            "natural_coupling_claim_allowed": {
+              "const": false
+            }
+          }
+        }
+      }
+    },
+    "experiment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "experiment_id",
+        "name",
+        "required"
+      ],
+      "properties": {
+        "experiment_id": {
+          "enum": [
+            "E0",
+            "E1",
+            "E2",
+            "E3",
+            "E4",
+            "E5",
+            "E10"
+          ]
+        },
+        "name": {
+          "$ref": "#/$defs/id"
+        },
+        "required": {
+          "const": true
+        }
+      }
+    },
+    "permutation30": {
+      "type": "array",
+      "minItems": 30,
+      "maxItems": 30,
+      "uniqueItems": true,
+      "items": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 29
+      }
+    },
+    "permutationSet": {
+      "type": "array",
+      "minItems": 8,
+      "maxItems": 8,
+      "items": {
+        "$ref": "#/$defs/permutation30"
+      }
+    },
+    "finiteK": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "k_grid",
+        "nested_prefix",
+        "permutation_count_per_benchmark",
+        "selection_rule",
+        "derivation_domain",
+        "permutation_payload_sha256",
+        "permutation_payload_hash_encoding",
+        "aggregation_rule",
+        "shared_across_scorer_channels_within_benchmark",
+        "interpretation",
+        "permutations"
+      ],
+      "properties": {
+        "k_grid": {
+          "const": [
+            1,
+            2,
+            5,
+            10,
+            15,
+            20,
+            25,
+            30
+          ]
+        },
+        "nested_prefix": {
+          "const": true
+        },
+        "permutation_count_per_benchmark": {
+          "const": 8
+        },
+        "selection_rule": {
+          "const": "explicit_outcome_independent_sha256_ranked_draw_indices"
+        },
+        "derivation_domain": {
+          "const": "routing-oracle-fixed-tensor-v1|finite-k|benchmark|replicate|draw_index"
+        },
+        "permutation_payload_sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "permutation_payload_hash_encoding": {
+          "const": "utf8_canonical_json_sort_keys_compact_trailing_lf"
+        },
+        "aggregation_rule": {
+          "const": "retain_all_replicates_and_report_descriptive_min_median_mean_max_without_confidence_language"
+        },
+        "shared_across_scorer_channels_within_benchmark": {
+          "const": true
+        },
+        "interpretation": {
+          "const": "estimator_stability_not_call_budget_not_convergence_not_confidence"
+        },
+        "permutations": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "gsm8k",
+            "math500",
+            "gpqa_diamond"
+          ],
+          "properties": {
+            "gsm8k": {
+              "$ref": "#/$defs/permutationSet"
+            },
+            "math500": {
+              "$ref": "#/$defs/permutationSet"
+            },
+            "gpqa_diamond": {
+              "$ref": "#/$defs/permutationSet"
+            }
+          }
+        }
+      }
+    },
+    "outputContract": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "output_directory_must_be_new_and_empty",
+        "atomic_publish",
+        "canonical_outputs",
+        "scientific_outputs_forbid_runtime_identity",
+        "private_environment_receipt_outside_release_tree",
+        "byte_comparison_required",
+        "canonical_json"
+      ],
+      "properties": {
+        "output_directory_must_be_new_and_empty": {
+          "const": true
+        },
+        "atomic_publish": {
+          "const": true
+        },
+        "canonical_outputs": {
+          "type": "array",
+          "minItems": 8,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/relativePath"
+          }
+        },
+        "scientific_outputs_forbid_runtime_identity": {
+          "const": true
+        },
+        "private_environment_receipt_outside_release_tree": {
+          "const": true
+        },
+        "byte_comparison_required": {
+          "const": true
+        },
+        "canonical_json": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "utf8",
+            "sort_keys",
+            "indent",
+            "newline_at_eof",
+            "allow_nan"
+          ],
+          "properties": {
+            "utf8": {
+              "const": true
+            },
+            "sort_keys": {
+              "const": true
+            },
+            "indent": {
+              "const": 2
+            },
+            "newline_at_eof": {
+              "const": true
+            },
+            "allow_nan": {
+              "const": false
+            }
+          }
+        }
+      }
+    }
+  }
+}

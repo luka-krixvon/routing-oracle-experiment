@@ -1,0 +1,468 @@
+{
+  "$schema": "../schemas/analysis_contract_v1.schema.json",
+  "schema_version": "routing-oracle.analysis-contract.v1",
+  "contract_id": "routing-oracle-fixed-tensor-audit-v1",
+  "status": "CANDIDATE_SPECIFICATION",
+  "study_design": {
+    "design_type": "historical_pilot_informed_retrospective_fixed_tensor_audit",
+    "contract_alone_authorizes_formal_results": false,
+    "cross_benchmark_aggregation": "forbidden",
+    "query_weight_policy": "equal_within_each_benchmark",
+    "uncertainty_claim": "none_descriptive_sensitivity_only",
+    "canonical_tensor_layout": [
+      "model",
+      "query",
+      "draw"
+    ],
+    "tensor_dtype": "uint8",
+    "tensor_value_domain": [
+      0,
+      1
+    ],
+    "historical_outcome_dependence_disclosure_required": true
+  },
+  "input_manifest": {
+    "logical_path": "artifacts/frozen_inputs/input_manifest.json",
+    "manifest_id": "routing-oracle-frozen-inputs-v1"
+  },
+  "source_manifest": {
+    "logical_path": "release/source_manifest_v1.json",
+    "manifest_id": "routing-oracle-reviewed-source-v1",
+    "reviewed_paths_logical_path": "configs/reviewed_source_paths_v1.json"
+  },
+  "model_pool": {
+    "pool_id": "legacy-eleven-normalized-order-v1",
+    "canonical_model_ids": [
+      "mistralai/Mistral-7B-Instruct-v0.3",
+      "deepseek-ai/DeepSeek-R1-Distill-Qwen-7B",
+      "Qwen/Qwen2.5-7B-Instruct-AWQ",
+      "Qwen/Qwen2.5-14B-Instruct-AWQ",
+      "Qwen/Qwen2.5-32B-Instruct-AWQ",
+      "microsoft/phi-4",
+      "allenai/OLMo-2-1124-7B-Instruct",
+      "01-ai/Yi-1.5-9B-Chat",
+      "ibm-granite/granite-3.3-8b-instruct",
+      "google/gemma-2-9b-it",
+      "meta-llama/Llama-3.1-8B-Instruct"
+    ],
+    "declared_provenance_groups": [
+      {
+        "group_id": "mistral",
+        "model_ids": [
+          "mistralai/Mistral-7B-Instruct-v0.3"
+        ]
+      },
+      {
+        "group_id": "deepseek_distill_qwen",
+        "model_ids": [
+          "deepseek-ai/DeepSeek-R1-Distill-Qwen-7B"
+        ]
+      },
+      {
+        "group_id": "qwen2_5",
+        "model_ids": [
+          "Qwen/Qwen2.5-7B-Instruct-AWQ",
+          "Qwen/Qwen2.5-14B-Instruct-AWQ",
+          "Qwen/Qwen2.5-32B-Instruct-AWQ"
+        ]
+      },
+      {
+        "group_id": "phi",
+        "model_ids": [
+          "microsoft/phi-4"
+        ]
+      },
+      {
+        "group_id": "olmo",
+        "model_ids": [
+          "allenai/OLMo-2-1124-7B-Instruct"
+        ]
+      },
+      {
+        "group_id": "yi",
+        "model_ids": [
+          "01-ai/Yi-1.5-9B-Chat"
+        ]
+      },
+      {
+        "group_id": "granite",
+        "model_ids": [
+          "ibm-granite/granite-3.3-8b-instruct"
+        ]
+      },
+      {
+        "group_id": "gemma",
+        "model_ids": [
+          "google/gemma-2-9b-it"
+        ]
+      },
+      {
+        "group_id": "llama",
+        "model_ids": [
+          "meta-llama/Llama-3.1-8B-Instruct"
+        ]
+      }
+    ],
+    "group_interpretation": "declared_provenance_sensitivity_not_independent_random_families",
+    "fixed_pools": [
+      {
+        "pool_id": "full_11",
+        "selection_rule": "all_models_in_canonical_order",
+        "model_ids": [
+          "mistralai/Mistral-7B-Instruct-v0.3",
+          "deepseek-ai/DeepSeek-R1-Distill-Qwen-7B",
+          "Qwen/Qwen2.5-7B-Instruct-AWQ",
+          "Qwen/Qwen2.5-14B-Instruct-AWQ",
+          "Qwen/Qwen2.5-32B-Instruct-AWQ",
+          "microsoft/phi-4",
+          "allenai/OLMo-2-1124-7B-Instruct",
+          "01-ai/Yi-1.5-9B-Chat",
+          "ibm-granite/granite-3.3-8b-instruct",
+          "google/gemma-2-9b-it",
+          "meta-llama/Llama-3.1-8B-Instruct"
+        ]
+      },
+      {
+        "pool_id": "one_per_declared_group_v1",
+        "selection_rule": "first_model_in_canonical_order_within_each_declared_group_no_outcome_argmax",
+        "model_ids": [
+          "mistralai/Mistral-7B-Instruct-v0.3",
+          "deepseek-ai/DeepSeek-R1-Distill-Qwen-7B",
+          "Qwen/Qwen2.5-7B-Instruct-AWQ",
+          "microsoft/phi-4",
+          "allenai/OLMo-2-1124-7B-Instruct",
+          "01-ai/Yi-1.5-9B-Chat",
+          "ibm-granite/granite-3.3-8b-instruct",
+          "google/gemma-2-9b-it",
+          "meta-llama/Llama-3.1-8B-Instruct"
+        ]
+      },
+      {
+        "pool_id": "qwen2_5_size_sweep",
+        "selection_rule": "all_three_qwen2_5_sizes",
+        "model_ids": [
+          "Qwen/Qwen2.5-7B-Instruct-AWQ",
+          "Qwen/Qwen2.5-14B-Instruct-AWQ",
+          "Qwen/Qwen2.5-32B-Instruct-AWQ"
+        ]
+      }
+    ],
+    "exact_subpool_enumeration": {
+      "enabled": true,
+      "ordering": "ascending_nonzero_bitmask_over_canonical_model_ids",
+      "expected_count": 2047,
+      "stratify_summary_by_pool_size": true,
+      "subset_spread_is_inference": false
+    },
+    "leave_one_group_out": {
+      "enabled": true,
+      "group_order": [
+        "mistral",
+        "deepseek_distill_qwen",
+        "qwen2_5",
+        "phi",
+        "olmo",
+        "yi",
+        "granite",
+        "gemma",
+        "llama"
+      ]
+    }
+  },
+  "benchmarks": [
+    {
+      "benchmark_id": "gsm8k",
+      "query_count": 500,
+      "draw_count": 30,
+      "query_weights": "equal",
+      "input_view_id": "gsm8k_fixed_tensor_v1",
+      "retained_scorer_channels": [
+        {
+          "channel_id": "gsm8k_v2",
+          "array_name": "b_v2",
+          "scorer_policy_id": "gsm8k-semantic-final-v2-postoutput-developed",
+          "role": "audited_candidate_post_output_developed"
+        },
+        {
+          "channel_id": "gsm8k_v1",
+          "array_name": "b_v1",
+          "scorer_policy_id": "gsm8k-marker-exact-v1",
+          "role": "sensitivity"
+        },
+        {
+          "channel_id": "gsm8k_legacy",
+          "array_name": "b_legacy",
+          "scorer_policy_id": "routing-oracle-legacy-lexical-v1",
+          "role": "sensitivity"
+        }
+      ],
+      "display_channel_id": "gsm8k_v2",
+      "reporting_rule": "report_every_retained_channel_and_full_range_no_cross_channel_average",
+      "same_raw_response_identity_required": true
+    },
+    {
+      "benchmark_id": "math500",
+      "query_count": 500,
+      "draw_count": 30,
+      "query_weights": "equal",
+      "input_view_id": "math500_fixed_tensor_v1",
+      "retained_scorer_channels": [
+        {
+          "channel_id": "math500_mathverify",
+          "array_name": "b_mathverify",
+          "scorer_policy_id": "math500-mathverify-boxed-v2",
+          "role": "audited_candidate"
+        },
+        {
+          "channel_id": "math500_legacy",
+          "array_name": "b_legacy",
+          "scorer_policy_id": "routing-oracle-legacy-math-lexical-v1",
+          "role": "sensitivity"
+        }
+      ],
+      "display_channel_id": "math500_mathverify",
+      "reporting_rule": "report_every_retained_channel_and_full_range_no_cross_channel_average",
+      "same_raw_response_identity_required": true
+    },
+    {
+      "benchmark_id": "gpqa_diamond",
+      "query_count": 198,
+      "draw_count": 30,
+      "query_weights": "equal",
+      "input_view_id": "gpqa_diamond_fixed_tensor_v1",
+      "retained_scorer_channels": [
+        {
+          "channel_id": "gpqa_v2",
+          "array_name": "b_v2",
+          "scorer_policy_id": "gpqa-endorsed-choice-v2-postoutput-developed",
+          "role": "audited_candidate_post_output_developed"
+        },
+        {
+          "channel_id": "gpqa_v1",
+          "array_name": "b_v1",
+          "scorer_policy_id": "gpqa-final-choice-v1",
+          "role": "sensitivity"
+        },
+        {
+          "channel_id": "gpqa_legacy",
+          "array_name": "b_legacy",
+          "scorer_policy_id": "routing-oracle-legacy-lexical-v1",
+          "role": "sensitivity"
+        }
+      ],
+      "display_channel_id": "gpqa_v2",
+      "reporting_rule": "report_every_retained_channel_and_full_range_no_cross_channel_average",
+      "same_raw_response_identity_required": true
+    }
+  ],
+  "estimands": {
+    "primary_result_name": "fixed_benchmark_empirical_product_coupling_single_draw_union_premium",
+    "cell_marginal_estimator": "mean_binary_outcome_over_selected_draw_ids",
+    "product_union_formula": "1-product_m(1-p_hat_im)",
+    "single_commit_ceiling_formula": "max_m(p_hat_im)",
+    "absolute_premium_formula": "product_union_plugin-single_commit_ceiling_plugin",
+    "query_aggregation": "equal_weight_mean_within_benchmark",
+    "units": "absolute_probability_points",
+    "population_inference": "none",
+    "cross_benchmark_average": "forbidden"
+  },
+  "coupling_contract": {
+    "product": {
+      "coupling_id": "independent_product_of_empirical_marginals",
+      "role": "named_counterfactual_reference",
+      "actual_coupling_claim_allowed": false
+    },
+    "frechet": {
+      "union_lower_formula": "max_m(p_hat_im)",
+      "union_upper_formula": "min(1,sum_m(p_hat_im))",
+      "premium_lower": 0,
+      "report_identification_width": true
+    },
+    "paired_index": {
+      "coupling_id": "archived_same_draw_index_engineering_pairing",
+      "formula": "mean_j(max_m(B_imj))",
+      "role": "descriptive_diagnostic_only",
+      "independence_claim_allowed": false,
+      "natural_coupling_claim_allowed": false
+    }
+  },
+  "experiments": [
+    {
+      "experiment_id": "E0",
+      "name": "input_identity_preflight",
+      "required": true
+    },
+    {
+      "experiment_id": "E1",
+      "name": "scorer_conditioned_core_measurement",
+      "required": true
+    },
+    {
+      "experiment_id": "E2",
+      "name": "coupling_identification_and_paired_diagnostic",
+      "required": true
+    },
+    {
+      "experiment_id": "E3",
+      "name": "exact_nonempty_model_subpool_enumeration",
+      "required": true
+    },
+    {
+      "experiment_id": "E4",
+      "name": "fixed_pool_and_leave_group_out_sensitivity",
+      "required": true
+    },
+    {
+      "experiment_id": "E5",
+      "name": "frozen_finite_k_sensitivity",
+      "required": true
+    },
+    {
+      "experiment_id": "E10",
+      "name": "deterministic_rendering_and_receipts",
+      "required": true
+    }
+  ],
+  "finite_k": {
+    "k_grid": [
+      1,
+      2,
+      5,
+      10,
+      15,
+      20,
+      25,
+      30
+    ],
+    "nested_prefix": true,
+    "permutation_count_per_benchmark": 8,
+    "selection_rule": "explicit_outcome_independent_sha256_ranked_draw_indices",
+    "derivation_domain": "routing-oracle-fixed-tensor-v1|finite-k|benchmark|replicate|draw_index",
+    "permutation_payload_sha256": "23181dbae7b85aec8622148e78c817d77bbb35221c9e6d2d4c6d0d63fe676ed3",
+    "permutation_payload_hash_encoding": "utf8_canonical_json_sort_keys_compact_trailing_lf",
+    "aggregation_rule": "retain_all_replicates_and_report_descriptive_min_median_mean_max_without_confidence_language",
+    "shared_across_scorer_channels_within_benchmark": true,
+    "interpretation": "estimator_stability_not_call_budget_not_convergence_not_confidence",
+    "permutations": {
+      "gsm8k": [
+        [9, 8, 26, 14, 27, 15, 12, 13, 7, 22, 24, 0, 1, 11, 10, 29, 25, 6, 4, 2, 20, 23, 21, 3, 19, 5, 17, 18, 16, 28],
+        [18, 0, 13, 2, 26, 11, 19, 29, 3, 17, 22, 16, 6, 25, 14, 20, 23, 10, 7, 24, 5, 21, 9, 27, 1, 15, 4, 28, 8, 12],
+        [15, 3, 17, 23, 26, 13, 14, 7, 8, 20, 18, 10, 11, 25, 22, 29, 9, 28, 2, 5, 19, 16, 0, 21, 24, 4, 6, 27, 12, 1],
+        [10, 12, 17, 21, 14, 28, 27, 3, 7, 15, 11, 16, 26, 23, 22, 20, 1, 9, 19, 2, 4, 8, 24, 6, 18, 25, 5, 29, 13, 0],
+        [2, 19, 29, 1, 18, 21, 22, 24, 17, 11, 0, 15, 23, 26, 9, 7, 20, 3, 12, 10, 28, 4, 27, 16, 13, 8, 5, 14, 6, 25],
+        [8, 3, 16, 18, 10, 7, 12, 0, 25, 5, 11, 27, 21, 1, 9, 13, 14, 2, 24, 20, 17, 22, 29, 6, 15, 4, 23, 28, 19, 26],
+        [11, 8, 2, 13, 24, 17, 26, 27, 3, 4, 29, 7, 0, 5, 19, 14, 12, 28, 23, 25, 18, 10, 1, 6, 9, 21, 20, 15, 22, 16],
+        [0, 6, 16, 14, 10, 11, 24, 9, 2, 4, 3, 29, 28, 27, 1, 23, 22, 21, 8, 26, 17, 7, 19, 15, 18, 20, 5, 25, 12, 13]
+      ],
+      "math500": [
+        [0, 1, 17, 11, 22, 3, 27, 5, 6, 13, 18, 8, 2, 15, 12, 14, 24, 4, 7, 25, 9, 21, 19, 29, 23, 10, 28, 16, 20, 26],
+        [14, 18, 12, 13, 23, 21, 28, 29, 27, 25, 16, 11, 10, 19, 20, 2, 22, 8, 9, 3, 5, 15, 4, 26, 17, 6, 0, 1, 7, 24],
+        [0, 1, 5, 19, 15, 28, 11, 7, 23, 22, 14, 29, 20, 2, 25, 27, 18, 13, 26, 17, 4, 8, 16, 21, 12, 6, 9, 3, 10, 24],
+        [11, 20, 3, 19, 13, 16, 4, 0, 17, 27, 14, 23, 9, 6, 10, 25, 22, 1, 21, 26, 29, 18, 15, 12, 2, 8, 5, 7, 24, 28],
+        [8, 24, 15, 9, 10, 0, 16, 11, 4, 14, 28, 29, 18, 6, 2, 25, 5, 26, 12, 20, 19, 17, 7, 22, 21, 23, 27, 3, 13, 1],
+        [8, 13, 18, 26, 3, 24, 14, 4, 6, 7, 21, 29, 16, 20, 5, 1, 12, 28, 11, 9, 23, 10, 19, 27, 0, 2, 25, 15, 22, 17],
+        [2, 21, 9, 24, 4, 23, 25, 14, 16, 26, 6, 5, 12, 20, 3, 19, 27, 10, 1, 22, 17, 29, 28, 18, 15, 8, 11, 13, 7, 0],
+        [2, 12, 4, 25, 0, 21, 29, 27, 7, 18, 26, 9, 13, 6, 8, 14, 11, 20, 1, 16, 23, 15, 28, 22, 17, 5, 3, 24, 19, 10]
+      ],
+      "gpqa_diamond": [
+        [28, 13, 14, 24, 8, 16, 4, 29, 2, 7, 26, 21, 6, 9, 22, 10, 15, 11, 20, 17, 1, 23, 3, 27, 12, 5, 25, 19, 0, 18],
+        [21, 26, 0, 20, 19, 2, 16, 7, 14, 22, 23, 18, 11, 24, 13, 9, 8, 10, 3, 17, 25, 6, 29, 4, 27, 12, 5, 15, 1, 28],
+        [7, 5, 26, 19, 6, 21, 3, 22, 8, 29, 17, 25, 16, 13, 1, 27, 4, 12, 2, 28, 11, 18, 0, 14, 9, 10, 23, 20, 24, 15],
+        [2, 5, 22, 21, 19, 17, 24, 12, 28, 18, 23, 6, 27, 9, 14, 8, 13, 7, 3, 0, 29, 26, 10, 25, 4, 20, 15, 11, 1, 16],
+        [22, 2, 8, 26, 23, 16, 18, 11, 12, 25, 20, 7, 1, 14, 28, 29, 3, 19, 6, 27, 17, 10, 9, 0, 4, 21, 15, 24, 13, 5],
+        [14, 19, 7, 22, 12, 4, 21, 16, 2, 23, 9, 1, 29, 10, 6, 15, 3, 18, 27, 13, 20, 17, 26, 5, 11, 0, 8, 28, 25, 24],
+        [17, 21, 13, 2, 19, 29, 10, 24, 12, 28, 15, 26, 20, 0, 16, 4, 6, 14, 22, 23, 8, 27, 1, 25, 3, 9, 18, 7, 11, 5],
+        [9, 18, 22, 20, 25, 23, 14, 8, 12, 17, 28, 10, 21, 7, 13, 4, 5, 3, 11, 0, 19, 27, 6, 26, 2, 29, 24, 15, 16, 1]
+      ]
+    }
+  },
+  "named_policy": {
+    "enabled": false,
+    "status": "UNAVAILABLE",
+    "reason": "no_independently_selected_or_cross_fitted_policy_artifact_with_fresh_evaluation",
+    "forbidden_output_fields": [
+      "q",
+      "router_accuracy",
+      "router_gap",
+      "gap_share",
+      "policy_gap_ratio",
+      "evaluation_reuse_policy_metric"
+    ],
+    "activation_requires_new_contract": true
+  },
+  "numeric_policy": {
+    "float_type": "float64",
+    "scientific_invariant_tolerance": 1e-12,
+    "negative_roundoff_canonicalization_interval": [
+      -1e-12,
+      0
+    ],
+    "nonfinite_values_allowed": false,
+    "json_allow_nan": false,
+    "silent_clipping_allowed": false
+  },
+  "output_contract": {
+    "output_directory_must_be_new_and_empty": true,
+    "atomic_publish": true,
+    "canonical_outputs": [
+      "scientific_results.json",
+      "subpool_results.jsonl",
+      "finite_k_results.jsonl",
+      "tables/core_metrics.tex",
+      "tables/scorer_sensitivity.tex",
+      "figures/core_metrics.svg",
+      "figures/robustness.svg",
+      "analysis_receipt.json"
+    ],
+    "scientific_outputs_forbid_runtime_identity": true,
+    "private_environment_receipt_outside_release_tree": true,
+    "byte_comparison_required": true,
+    "canonical_json": {
+      "utf8": true,
+      "sort_keys": true,
+      "indent": 2,
+      "newline_at_eof": true,
+      "allow_nan": false
+    }
+  },
+  "publication_guards": {
+    "allowed_primary_units": "absolute_probability_points",
+    "all_retained_scorers_required": true,
+    "historical_pilot_disclosure_required": true,
+    "forbidden_claim_ids": [
+      "unnamed_coupling_oracle",
+      "generic_oracle_ordering_chain",
+      "unnamed_router_gap_percentage",
+      "retrospective_policy_metric_as_deployment_gain",
+      "clairvoyant_ceiling_as_learned_router",
+      "paired_index_as_product_or_natural_coupling",
+      "same_seed_establishes_coupling",
+      "subpool_spread_as_confidence_interval",
+      "finite_k_as_call_budget_or_convergence",
+      "reuse_evaluation_outcomes_for_policy_estimation",
+      "query_bootstrap_as_decoding_uncertainty",
+      "scorer_disagreement_as_annotation_error",
+      "cross_benchmark_average",
+      "population_generalization",
+      "outcome_blind_preregistration"
+    ]
+  },
+  "failure_policy": {
+    "mode": "fail_closed",
+    "auto_discovery": false,
+    "silent_axis_reorder": false,
+    "silent_cast": false,
+    "silent_drop_or_imputation": false,
+    "stale_cache_fallback": false,
+    "partial_scientific_output": false,
+    "success_stderr_must_be_empty": true,
+    "failure_exit_must_be_nonzero": true
+  },
+  "review_gate": {
+    "authorization_mode": "external_hash_bound_review_authorization_v1",
+    "authorization_receipt_required": true,
+    "contract_mutation_after_snapshot": "forbidden",
+    "required_external_review_verdict": "READY_FOR_VM",
+    "formal_results_present_in_review_snapshot": false
+  }
+}

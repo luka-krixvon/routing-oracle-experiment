@@ -1,0 +1,117 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://anonymous.invalid/routing-oracle/anonymous_bundle_manifest_v1.schema.json",
+  "title": "Routing-oracle anonymous bundle manifest v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "bundle_id",
+    "release_policy",
+    "frozen_allowlist",
+    "archive_format",
+    "entries"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "routing-oracle.anonymous-bundle-manifest.v1"
+    },
+    "bundle_id": {
+      "$ref": "#/$defs/stable_id"
+    },
+    "release_policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["policy_id", "logical_path"],
+      "properties": {
+        "policy_id": {"$ref": "#/$defs/stable_id"},
+        "logical_path": {"const": "release/release_policy_v1.json"}
+      }
+    },
+    "frozen_allowlist": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["bundle_id", "logical_path", "sha256"],
+      "properties": {
+        "bundle_id": {"$ref": "#/$defs/stable_id"},
+        "logical_path": {"const": "release/anonymous_allowlist_v1.json"},
+        "sha256": {"$ref": "#/$defs/sha256"}
+      }
+    },
+    "archive_format": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "compression",
+        "entry_mode",
+        "entry_timestamp",
+        "ordering"
+      ],
+      "properties": {
+        "compression": {
+          "const": "stored"
+        },
+        "entry_mode": {
+          "const": "0644"
+        },
+        "entry_timestamp": {
+          "const": "1980-01-01T00:00:00Z"
+        },
+        "ordering": {
+          "const": "lexicographic_posix_path"
+        }
+      }
+    },
+    "entries": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "logical_path",
+          "decoder",
+          "sha256",
+          "size_bytes"
+        ],
+        "properties": {
+          "logical_path": {
+            "$ref": "#/$defs/logical_path"
+          },
+          "decoder": {
+            "enum": [
+              "utf8_text_v1",
+              "json_utf8_v1",
+              "numeric_npz_v1",
+              "frozen_input_npz_v1",
+              "static_svg_v1",
+              "png_no_text_v1"
+            ]
+          },
+          "sha256": {
+            "$ref": "#/$defs/sha256"
+          },
+          "size_bytes": {
+            "type": "integer",
+            "minimum": 0
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "stable_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9._-]*$"
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "logical_path": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^(?!/)(?!.*(?:^|/)\\.\\.(?:/|$))(?!.*\\\\)(?!.*[\\u0000-\\u001f\\u007f])[^\\s]+$"
+    }
+  }
+}

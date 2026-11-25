@@ -1,0 +1,61 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://anonymous.invalid/routing-oracle/review_snapshot_v1.schema.json",
+  "title": "Routing-oracle immutable static-review snapshot v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "snapshot_id",
+    "formal_results_present",
+    "contract",
+    "source_manifest",
+    "input_manifest_gate"
+  ],
+  "properties": {
+    "schema_version": {"const": "routing-oracle.review-snapshot.v1"},
+    "snapshot_id": {"$ref": "#/$defs/id"},
+    "formal_results_present": {"const": false},
+    "contract": {"$ref": "#/$defs/contractReference"},
+    "source_manifest": {"$ref": "#/$defs/manifestReference"},
+    "input_manifest_gate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "manifest_id", "logical_path"],
+      "properties": {
+        "status": {"const": "NOT_PRESENT_AT_STATIC_REVIEW"},
+        "manifest_id": {"$ref": "#/$defs/id"},
+        "logical_path": {"$ref": "#/$defs/relativePath"}
+      }
+    }
+  },
+  "$defs": {
+    "id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9._-]*$"},
+    "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "relativePath": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^(?!/)(?!.*(?:^|/)\\.\\.(?:/|$))(?!.*\\\\)(?!.*[\\u0000-\\u001f\\u007f])[^\\s]+$"
+    },
+    "contractReference": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["contract_id", "logical_path", "sha256"],
+      "properties": {
+        "contract_id": {"$ref": "#/$defs/id"},
+        "logical_path": {"$ref": "#/$defs/relativePath"},
+        "sha256": {"$ref": "#/$defs/sha256"}
+      }
+    },
+    "manifestReference": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["manifest_id", "logical_path", "sha256"],
+      "properties": {
+        "manifest_id": {"$ref": "#/$defs/id"},
+        "logical_path": {"$ref": "#/$defs/relativePath"},
+        "sha256": {"$ref": "#/$defs/sha256"}
+      }
+    }
+  }
+}

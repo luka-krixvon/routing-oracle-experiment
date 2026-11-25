@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://anonymous.invalid/routing-oracle/schemas/reviewed_source_paths_v1.schema.json",
+  "title": "Exact reviewed source path set v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "path_set_id", "entries"],
+  "properties": {
+    "schema_version": {"const": "routing-oracle.reviewed-source-paths.v1"},
+    "path_set_id": {"$ref": "#/$defs/id"},
+    "entries": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["logical_path", "role"],
+        "properties": {
+          "logical_path": {"$ref": "#/$defs/relativePath"},
+          "role": {"$ref": "#/$defs/id"}
+        }
+      }
+    }
+  },
+  "$defs": {
+    "id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9._-]*$"},
+    "relativePath": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^(?!/)(?!.*(?:^|/)\\.\\.(?:/|$))(?!.*\\\\)(?!.*[\\u0000-\\u001f\\u007f])[^\\s]+$"
+    }
+  }
+}

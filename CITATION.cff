@@ -1,27 +1,25 @@
 cff-version: 1.2.0
-message: "For the current manuscript and evidence, cite the dated preprint below. The top-level code is legacy material, not the current analysis implementation."
-title: "What Does a Routing Oracle Measure Under Stochastic Decoding? Coupling, Scorer Choice, and Single-Commit Ceilings — manuscript and evidence companion"
+message: "If you use this analysis code or evidence, please cite the TMLR paper below."
+title: "What Does a Routing Oracle Measure Under Stochastic Decoding? Coupling, Scorer Choice, and Single-Commit Ceilings — analysis code and evidence"
 type: software
 authors:
   - family-names: Chen
     given-names: Teng-Ruei
-    affiliation: "Institute of Bioinformatics and Systems Biology, National Yang Ming Chiao Tung University, Hsinchu 300, Taiwan; and Krixvon AI, Taiwan"
-    email: luka@krixvon.com
+    orcid: "https://orcid.org/0000-0001-8995-334X"
+    affiliation: "Krixvon, Taipei, Taiwan"
+    email: ymchen.bi04g@g2.nctu.edu.tw
 repository-code: "https://github.com/luka-krixvon/routing-oracle-experiment"
-url: "https://github.com/luka-krixvon/routing-oracle-experiment/tree/main/releases/2026-09-27"
-version: "2026-09-27"
-date-released: 2026-09-27
-# The repository MIT license covers legacy code, not all manuscript/evidence
-# contents or third-party material. See README.md for the licensing boundary.
+version: "2.0.0"
+# date-released: set when the v2.0.0 tag is created
+license: MIT
 preferred-citation:
-  type: report
+  type: article
   title: "What Does a Routing Oracle Measure Under Stochastic Decoding? Coupling, Scorer Choice, and Single-Commit Ceilings"
   authors:
     - family-names: Chen
       given-names: Teng-Ruei
+      orcid: "https://orcid.org/0000-0001-8995-334X"
+  journal: "Transactions on Machine Learning Research"
   year: 2026
-  month: 9
-  day: 27
-  date-published: 2026-09-27
-  url: "https://github.com/luka-krixvon/routing-oracle-experiment/blob/main/releases/2026-09-27/routing-oracle-preprint.pdf"
-  notes: "Dated preprint, 27 September 2026. The revised anonymous manuscript was submitted to TMLR on this date and remains under review, not accepted. The author-named PDF is provided here. An arXiv replacement for arXiv:2607.03436 has been submitted but not yet publicly announced by arXiv; this citation continues to identify the dated GitHub preprint."
+  url: "https://openreview.net/forum?id=4AcZwTNDJq"
+  notes: "Accepted with minor revision on 25 November 2026; final version forthcoming."

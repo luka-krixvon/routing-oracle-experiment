@@ -1,0 +1,82 @@
+{
+  "schema_version": "routing-oracle.anonymous-allowlist.v1",
+  "bundle_id": "routing-oracle-anonymous-supplement-v1",
+  "status": "FROZEN",
+  "entries": [
+    {
+      "logical_path": "LICENSE.anonymous",
+      "decoder": "utf8_text_v1",
+      "sha256": "2c14d7ac4ef207357073eabef1bc7f65853ab248237550a5542a59ba677f8ade"
+    },
+    {
+      "logical_path": "artifacts/frozen_inputs/input_manifest.json",
+      "decoder": "json_utf8_v1",
+      "sha256": "a7c08b3ad70d7cf0fc84696e008ab7582f3d8326df91cde29b42c6e0fa267aa8"
+    },
+    {
+      "logical_path": "artifacts/frozen_inputs/scorer_channels/gpqa_diamond_fixed_tensor_v1.npz",
+      "decoder": "frozen_input_npz_v1",
+      "sha256": "7f35ae5751057b167de876a3fb5fd9513820e01532b09a955a0825d4edda3c1c"
+    },
+    {
+      "logical_path": "artifacts/frozen_inputs/scorer_channels/gsm8k_fixed_tensor_v1.npz",
+      "decoder": "frozen_input_npz_v1",
+      "sha256": "a3781b03cec5f745971583216864050fe53418aac1da3d493db76b9d9b343cc6"
+    },
+    {
+      "logical_path": "artifacts/frozen_inputs/scorer_channels/math500_fixed_tensor_v1.npz",
+      "decoder": "frozen_input_npz_v1",
+      "sha256": "f85f04ed7108b42dc6170414121e7f8b95b4d6552f1eb93a7c086fb57dd6106f"
+    },
+    {
+      "logical_path": "configs/analysis_contract_v1.json",
+      "decoder": "json_utf8_v1",
+      "sha256": "1e3344692b14fd4730a9bef5ae2fe7e9ab5e45254236e67001a0b86c5a8d2779"
+    },
+    {
+      "logical_path": "configs/source_bindings_v1.json",
+      "decoder": "json_utf8_v1",
+      "sha256": "9518d061a1ef4bb3a8ea35f6e2aeceb7bc41fd331d38c299afc107fd8f5be187"
+    },
+    {
+      "logical_path": "results/run-a/analysis_receipt.json",
+      "decoder": "json_utf8_v1",
+      "sha256": "9792f3b3e96a0393b2946d6930a6874652464eeb7f133412a4f44298d2a3d874"
+    },
+    {
+      "logical_path": "results/run-a/figures/core_metrics.svg",
+      "decoder": "static_svg_v1",
+      "sha256": "1c433e324e97bc14c0461462364912c978795b00474455effa38b0d6ba52c5e3"
+    },
+    {
+      "logical_path": "results/run-a/figures/robustness.svg",
+      "decoder": "static_svg_v1",
+      "sha256": "606ab7282f666319b6f97d9ba54c125c7c59d43209d08a41bdb1ae7002da0b2a"
+    },
+    {
+      "logical_path": "results/run-a/finite_k_results.jsonl",
+      "decoder": "utf8_text_v1",
+      "sha256": "c7ccd8800e4d462e1cfb784c743139b88f54e9543a599f4d5fb254020a6695df"
+    },
+    {
+      "logical_path": "results/run-a/scientific_results.json",
+      "decoder": "json_utf8_v1",
+      "sha256": "b95afa09e4b46f13fc3b2d18aab8580f660bfdd65c1c6caabc781f00f754536f"
+    },
+    {
+      "logical_path": "results/run-a/subpool_results.jsonl",
+      "decoder": "utf8_text_v1",
+      "sha256": "f3adb55a9b30999770aa63b75a031f5f98ab29136419727b94dc15ae447393c2"
+    },
+    {
+      "logical_path": "results/run-a/tables/core_metrics.tex",
+      "decoder": "utf8_text_v1",
+      "sha256": "342dca63f9c8f0d777dfc760987cace57009b0ab0ef7ab9590902bab77758ae2"
+    },
+    {
+      "logical_path": "results/run-a/tables/scorer_sensitivity.tex",
+      "decoder": "utf8_text_v1",
+      "sha256": "48e09ad86a2a1f0a609a391f5f59a53cdc5769364ec86a16df87a93e820251fe"
+    }
+  ]
+}

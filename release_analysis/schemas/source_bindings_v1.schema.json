@@ -1,0 +1,132 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://anonymous.invalid/routing-oracle/schemas/source_bindings_v1.schema.json",
+  "title": "Archived source binding contract v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "binding_id", "analysis_contract_id", "sources", "guards"],
+  "properties": {
+    "$schema": {"type": "string"},
+    "schema_version": {"const": "routing-oracle.source-bindings.v1"},
+    "binding_id": {"$ref": "#/$defs/id"},
+    "analysis_contract_id": {"$ref": "#/$defs/id"},
+    "sources": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": {"$ref": "#/$defs/source"}
+    },
+    "guards": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "record_operator_source_paths",
+        "include_gold_arrays",
+        "include_raw_file_paths",
+        "include_status_or_extraction_text",
+        "require_exact_source_hash",
+        "require_id_derived_model_alignment",
+        "allow_implicit_draw_identity_only_as_engineering_index"
+      ],
+      "properties": {
+        "record_operator_source_paths": {"const": false},
+        "include_gold_arrays": {"const": false},
+        "include_raw_file_paths": {"const": false},
+        "include_status_or_extraction_text": {"const": false},
+        "require_exact_source_hash": {"const": true},
+        "require_id_derived_model_alignment": {"const": true},
+        "allow_implicit_draw_identity_only_as_engineering_index": {"const": true}
+      }
+    }
+  },
+  "$defs": {
+    "id": {"type": "string", "minLength": 1, "maxLength": 256},
+    "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "relativePath": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^(?!/)(?!.*(?:^|/)\\.\\.(?:/|$))(?!.*\\\\)(?!.*[\\u0000-\\u001f\\u007f])[^\\s]+$"
+    },
+    "fingerprintComponents": {
+      "type": "object",
+      "minProperties": 2,
+      "propertyNames": {"pattern": "^[a-z][a-z0-9_]*$"},
+      "additionalProperties": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 256
+      }
+    },
+    "channel": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "channel_id",
+        "source_array_name",
+        "output_array_name",
+        "scorer_policy_id",
+        "selection_basis",
+        "audit_status",
+        "fingerprint_components"
+      ],
+      "properties": {
+        "channel_id": {"$ref": "#/$defs/id"},
+        "source_array_name": {"type": "string", "pattern": "^[a-z][a-z0-9_]*$"},
+        "output_array_name": {"type": "string", "pattern": "^[a-z][a-z0-9_]*$"},
+        "scorer_policy_id": {"$ref": "#/$defs/id"},
+        "selection_basis": {
+          "enum": [
+            "documented_scorer_audit_post_output_developed",
+            "documented_symbolic_scorer_semantics",
+            "retained_sensitivity_channel"
+          ]
+        },
+        "audit_status": {"enum": ["retained_with_disclosure", "retained_sensitivity"]},
+        "fingerprint_components": {"$ref": "#/$defs/fingerprintComponents"}
+      }
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "logical_source_id",
+        "benchmark_id",
+        "expected_file_sha256",
+        "evidence_summary_sha256",
+        "source_axis_order",
+        "source_model_ids_array",
+        "source_query_ids_array",
+        "source_draw_identity",
+        "output_view_id",
+        "output_path_relative_to_input_root",
+        "raw_response_source_sha256",
+        "channels"
+      ],
+      "properties": {
+        "logical_source_id": {"$ref": "#/$defs/id"},
+        "benchmark_id": {"enum": ["gsm8k", "math500", "gpqa_diamond"]},
+        "expected_file_sha256": {"$ref": "#/$defs/sha256"},
+        "evidence_summary_sha256": {"$ref": "#/$defs/sha256"},
+        "source_axis_order": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "uniqueItems": true,
+          "items": {"enum": ["model", "query", "draw"]}
+        },
+        "source_model_ids_array": {"$ref": "#/$defs/id"},
+        "source_query_ids_array": {"$ref": "#/$defs/id"},
+        "source_draw_identity": {"const": "implicit_stored_axis_positions_0_to_29"},
+        "output_view_id": {"$ref": "#/$defs/id"},
+        "output_path_relative_to_input_root": {"$ref": "#/$defs/relativePath"},
+        "raw_response_source_sha256": {"$ref": "#/$defs/sha256"},
+        "channels": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 3,
+          "items": {"$ref": "#/$defs/channel"}
+        }
+      }
+    }
+  }
+}

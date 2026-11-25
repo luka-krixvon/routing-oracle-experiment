@@ -1,0 +1,70 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://anonymous.invalid/routing-oracle/review_authorization_v1.schema.json",
+  "title": "Routing-oracle external review authorization v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "authorization_id",
+    "status",
+    "verdict",
+    "formal_results_present",
+    "adjudication_status",
+    "contract",
+    "source_manifest",
+    "input_manifest",
+    "review_snapshot",
+    "external_review_report_sha256"
+  ],
+  "properties": {
+    "schema_version": {"const": "routing-oracle.review-authorization.v1"},
+    "authorization_id": {"$ref": "#/$defs/id"},
+    "status": {"const": "AUTHORIZED_FOR_VM"},
+    "verdict": {"const": "READY_FOR_VM"},
+    "formal_results_present": {"const": false},
+    "adjudication_status": {"const": "ALL_P0_P1_RESOLVED"},
+    "contract": {"$ref": "#/$defs/contractReference"},
+    "source_manifest": {"$ref": "#/$defs/manifestReference"},
+    "input_manifest": {"$ref": "#/$defs/manifestReference"},
+    "review_snapshot": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["snapshot_id", "sha256"],
+      "properties": {
+        "snapshot_id": {"$ref": "#/$defs/id"},
+        "sha256": {"$ref": "#/$defs/sha256"}
+      }
+    },
+    "external_review_report_sha256": {"$ref": "#/$defs/sha256"}
+  },
+  "$defs": {
+    "id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9._-]*$"},
+    "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "relativePath": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^(?!/)(?!.*(?:^|/)\\.\\.(?:/|$))(?!.*\\\\)(?!.*[\\u0000-\\u001f\\u007f])[^\\s]+$"
+    },
+    "contractReference": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["contract_id", "logical_path", "sha256"],
+      "properties": {
+        "contract_id": {"$ref": "#/$defs/id"},
+        "logical_path": {"$ref": "#/$defs/relativePath"},
+        "sha256": {"$ref": "#/$defs/sha256"}
+      }
+    },
+    "manifestReference": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["manifest_id", "logical_path", "sha256"],
+      "properties": {
+        "manifest_id": {"$ref": "#/$defs/id"},
+        "logical_path": {"$ref": "#/$defs/relativePath"},
+        "sha256": {"$ref": "#/$defs/sha256"}
+      }
+    }
+  }
+}

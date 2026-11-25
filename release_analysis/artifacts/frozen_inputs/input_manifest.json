@@ -1,0 +1,422 @@
+{
+  "$schema": "../../schemas/frozen_input_manifest_v1.schema.json",
+  "analysis_contract_id": "routing-oracle-fixed-tensor-audit-v1",
+  "global_guards": {
+    "absolute_source_paths_in_manifest": false,
+    "allow_pickle": false,
+    "auto_discovery": false,
+    "cross_channel_identity_required": true,
+    "extra_files_are_fatal": true,
+    "raw_gold_or_completion_payloads_in_release_view": false,
+    "silent_axis_reorder": false
+  },
+  "manifest_id": "routing-oracle-frozen-inputs-v1",
+  "schema_version": "routing-oracle.frozen-input-manifest.v1",
+  "status": "FROZEN",
+  "views": [
+    {
+      "axis_order": [
+        "model",
+        "query",
+        "draw"
+      ],
+      "benchmark_id": "gsm8k",
+      "channel_arrays": [
+        {
+          "array_name": "b_v2",
+          "array_sha256": "afb27986c151e3f46beca048ba758e398481ff11d8bfee9e383108f2b16fda79",
+          "audit_status": "retained_with_disclosure",
+          "channel_id": "gsm8k_v2",
+          "dtype": "uint8",
+          "raw_response_source_sha256": "53801528f0c98dbf974027d62f9b5a5bea93c8362cd76ccd294539a249066167",
+          "scorer_fingerprint_sha256": "cc0c5d823e7334d345c8a1337542c068d362e4426e9541158fcdf52650d9c87d",
+          "scorer_policy_id": "gsm8k-semantic-final-v2-postoutput-developed",
+          "selection_basis": "documented_scorer_audit_post_output_developed",
+          "shape": [
+            11,
+            500,
+            30
+          ]
+        },
+        {
+          "array_name": "b_v1",
+          "array_sha256": "21e9dfb7a363fdf30c1dcbf6e17940ceba4ade8e47482a412d58b9b0b4b534f6",
+          "audit_status": "retained_sensitivity",
+          "channel_id": "gsm8k_v1",
+          "dtype": "uint8",
+          "raw_response_source_sha256": "53801528f0c98dbf974027d62f9b5a5bea93c8362cd76ccd294539a249066167",
+          "scorer_fingerprint_sha256": "924cf9fa46484dc7b9888772fc1fe7fadd9296d905dfa3d1a49ab8f017c814e1",
+          "scorer_policy_id": "gsm8k-marker-exact-v1",
+          "selection_basis": "retained_sensitivity_channel",
+          "shape": [
+            11,
+            500,
+            30
+          ]
+        },
+        {
+          "array_name": "b_legacy",
+          "array_sha256": "43244c29cbd223ec86799bc3a8d4a88bc990cec9a8a640a96777c77400bec88b",
+          "audit_status": "retained_sensitivity",
+          "channel_id": "gsm8k_legacy",
+          "dtype": "uint8",
+          "raw_response_source_sha256": "53801528f0c98dbf974027d62f9b5a5bea93c8362cd76ccd294539a249066167",
+          "scorer_fingerprint_sha256": "a9fe5dc32da3b590b604e3344c0e3bff2de1a8e742adec3431c7feef4d071923",
+          "scorer_policy_id": "routing-oracle-legacy-lexical-v1",
+          "selection_basis": "retained_sensitivity_channel",
+          "shape": [
+            11,
+            500,
+            30
+          ]
+        }
+      ],
+      "derivation": {
+        "automatic_axis_guessing": false,
+        "derivation_id": "routing-oracle.explicit-input-normalization.v1",
+        "operation": "id_bound_axis_normalization",
+        "outcome_dependent_filtering": false,
+        "script_sha256": "32862e31adab4c3b3dc47c081a4131b389f06d9719116ffccab6a6b16ddc00e7"
+      },
+      "file_sha256": "a3781b03cec5f745971583216864050fe53418aac1da3d493db76b9d9b343cc6",
+      "format": "npz_no_pickle",
+      "identity_arrays": {
+        "draw_ids": "draw_ids",
+        "model_ids": "model_ids",
+        "query_ids": "query_ids"
+      },
+      "logical_path": "artifacts/frozen_inputs/scorer_channels/gsm8k_fixed_tensor_v1.npz",
+      "ordered_draw_ids": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29
+      ],
+      "ordered_draw_ids_sha256": "4c61b32cb0cbba47f5d2aa3fcff7db120855846640840c592a4ed087d074e771",
+      "ordered_model_ids": [
+        "mistralai/Mistral-7B-Instruct-v0.3",
+        "deepseek-ai/DeepSeek-R1-Distill-Qwen-7B",
+        "Qwen/Qwen2.5-7B-Instruct-AWQ",
+        "Qwen/Qwen2.5-14B-Instruct-AWQ",
+        "Qwen/Qwen2.5-32B-Instruct-AWQ",
+        "microsoft/phi-4",
+        "allenai/OLMo-2-1124-7B-Instruct",
+        "01-ai/Yi-1.5-9B-Chat",
+        "ibm-granite/granite-3.3-8b-instruct",
+        "google/gemma-2-9b-it",
+        "meta-llama/Llama-3.1-8B-Instruct"
+      ],
+      "ordered_model_ids_sha256": "f7e2dfe5a7396b12450b3bb4847607494a21ee7679707f31515f3d92b6c0928f",
+      "ordered_query_ids_sha256": "8348cf87b94fb7c87b924a17301bc067b248b26c91d79076e25caa6799aafde7",
+      "shape": [
+        11,
+        500,
+        30
+      ],
+      "size_bytes": 518334,
+      "source_lineage": [
+        {
+          "logical_source_id": "gsm8k_rescore_tensor_v2",
+          "role": "source_score_tensor",
+          "sha256": "9951b0cd9f49b214fafb3995207fcaa79411cb090eab6090558ae01720ef9f88"
+        },
+        {
+          "logical_source_id": "gsm8k_rescore_tensor_v2.evidence",
+          "role": "scorer_receipt",
+          "sha256": "21e44a381c72d39cd784967a25d5332fa85275beee7844fe6c6558507fd2f3cd"
+        }
+      ],
+      "view_id": "gsm8k_fixed_tensor_v1"
+    },
+    {
+      "axis_order": [
+        "model",
+        "query",
+        "draw"
+      ],
+      "benchmark_id": "math500",
+      "channel_arrays": [
+        {
+          "array_name": "b_mathverify",
+          "array_sha256": "fdef4a28cf1793fa3b432f4065cb93b81af85fa0df121b15c663a6299d449ae2",
+          "audit_status": "retained_with_disclosure",
+          "channel_id": "math500_mathverify",
+          "dtype": "uint8",
+          "raw_response_source_sha256": "81d6c8072c3abdfd5ecad2cbc97a1006fed6bd3893be4848e7df1a6958329104",
+          "scorer_fingerprint_sha256": "c900de6edbef3b48512afe8a1a7ca8bab5064eea76fd07dc900bdaf072de571b",
+          "scorer_policy_id": "math500-mathverify-boxed-v2",
+          "selection_basis": "documented_symbolic_scorer_semantics",
+          "shape": [
+            11,
+            500,
+            30
+          ]
+        },
+        {
+          "array_name": "b_legacy",
+          "array_sha256": "c7123083b3dc031c304985f6279528887da6016ff56988820a5045d785d95c90",
+          "audit_status": "retained_sensitivity",
+          "channel_id": "math500_legacy",
+          "dtype": "uint8",
+          "raw_response_source_sha256": "81d6c8072c3abdfd5ecad2cbc97a1006fed6bd3893be4848e7df1a6958329104",
+          "scorer_fingerprint_sha256": "4cb04ad827b7a1ccde91516ea7366204ec50efdd278a6eeb0c26a22d23ae9485",
+          "scorer_policy_id": "routing-oracle-legacy-math-lexical-v1",
+          "selection_basis": "retained_sensitivity_channel",
+          "shape": [
+            11,
+            500,
+            30
+          ]
+        }
+      ],
+      "derivation": {
+        "automatic_axis_guessing": false,
+        "derivation_id": "routing-oracle.explicit-input-normalization.v1",
+        "operation": "id_bound_axis_normalization",
+        "outcome_dependent_filtering": false,
+        "script_sha256": "32862e31adab4c3b3dc47c081a4131b389f06d9719116ffccab6a6b16ddc00e7"
+      },
+      "file_sha256": "f85f04ed7108b42dc6170414121e7f8b95b4d6552f1eb93a7c086fb57dd6106f",
+      "format": "npz_no_pickle",
+      "identity_arrays": {
+        "draw_ids": "draw_ids",
+        "model_ids": "model_ids",
+        "query_ids": "query_ids"
+      },
+      "logical_path": "artifacts/frozen_inputs/scorer_channels/math500_fixed_tensor_v1.npz",
+      "ordered_draw_ids": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29
+      ],
+      "ordered_draw_ids_sha256": "4c61b32cb0cbba47f5d2aa3fcff7db120855846640840c592a4ed087d074e771",
+      "ordered_model_ids": [
+        "mistralai/Mistral-7B-Instruct-v0.3",
+        "deepseek-ai/DeepSeek-R1-Distill-Qwen-7B",
+        "Qwen/Qwen2.5-7B-Instruct-AWQ",
+        "Qwen/Qwen2.5-14B-Instruct-AWQ",
+        "Qwen/Qwen2.5-32B-Instruct-AWQ",
+        "microsoft/phi-4",
+        "allenai/OLMo-2-1124-7B-Instruct",
+        "01-ai/Yi-1.5-9B-Chat",
+        "ibm-granite/granite-3.3-8b-instruct",
+        "google/gemma-2-9b-it",
+        "meta-llama/Llama-3.1-8B-Instruct"
+      ],
+      "ordered_model_ids_sha256": "f7e2dfe5a7396b12450b3bb4847607494a21ee7679707f31515f3d92b6c0928f",
+      "ordered_query_ids_sha256": "c0ba1a5bf9d9144ba34db2ab9487ddc9c09058b57b422a80ebf6db2fc82e5a59",
+      "shape": [
+        11,
+        500,
+        30
+      ],
+      "size_bytes": 355130,
+      "source_lineage": [
+        {
+          "logical_source_id": "math500_core_rescore_tensor_v1",
+          "role": "source_score_tensor",
+          "sha256": "7108f22cb7e73ff4bb80714de63857c4d1be4e684076b838ce2031de5504ccfb"
+        },
+        {
+          "logical_source_id": "math500_core_rescore_tensor_v1.evidence",
+          "role": "scorer_receipt",
+          "sha256": "cb4c30961cecf8b90da2b945971e80fe9cbfa8089533c88e5dfa77f811b18649"
+        }
+      ],
+      "view_id": "math500_fixed_tensor_v1"
+    },
+    {
+      "axis_order": [
+        "model",
+        "query",
+        "draw"
+      ],
+      "benchmark_id": "gpqa_diamond",
+      "channel_arrays": [
+        {
+          "array_name": "b_v2",
+          "array_sha256": "8fb0bf4c8278e3e13c48e8efef7c1151b37fd95fe857af0c291cf8516a5cdd31",
+          "audit_status": "retained_with_disclosure",
+          "channel_id": "gpqa_v2",
+          "dtype": "uint8",
+          "raw_response_source_sha256": "6b45e33fb356ab2b2387b579abe88b1c70d6ae64191cb8b053d8ef959c798e64",
+          "scorer_fingerprint_sha256": "1231bb1c886bd1fc2fcca0fb2bcdc98095961dec97cef4abeacad8abb515160d",
+          "scorer_policy_id": "gpqa-endorsed-choice-v2-postoutput-developed",
+          "selection_basis": "documented_scorer_audit_post_output_developed",
+          "shape": [
+            11,
+            198,
+            30
+          ]
+        },
+        {
+          "array_name": "b_v1",
+          "array_sha256": "2715b78504f25d1f9534cbcaa5ecfd214c5e5f6abb04512d118b71d1ef8601f1",
+          "audit_status": "retained_sensitivity",
+          "channel_id": "gpqa_v1",
+          "dtype": "uint8",
+          "raw_response_source_sha256": "6b45e33fb356ab2b2387b579abe88b1c70d6ae64191cb8b053d8ef959c798e64",
+          "scorer_fingerprint_sha256": "b39948027b5c7c7262cb89877e2941fd59a8474b587a31cb066055d1fccb767c",
+          "scorer_policy_id": "gpqa-final-choice-v1",
+          "selection_basis": "retained_sensitivity_channel",
+          "shape": [
+            11,
+            198,
+            30
+          ]
+        },
+        {
+          "array_name": "b_legacy",
+          "array_sha256": "9ad41d50cce216667d3cfdb35a7dcd65efa8f49408176e6ff6fb7e24b483b767",
+          "audit_status": "retained_sensitivity",
+          "channel_id": "gpqa_legacy",
+          "dtype": "uint8",
+          "raw_response_source_sha256": "6b45e33fb356ab2b2387b579abe88b1c70d6ae64191cb8b053d8ef959c798e64",
+          "scorer_fingerprint_sha256": "a9fe5dc32da3b590b604e3344c0e3bff2de1a8e742adec3431c7feef4d071923",
+          "scorer_policy_id": "routing-oracle-legacy-lexical-v1",
+          "selection_basis": "retained_sensitivity_channel",
+          "shape": [
+            11,
+            198,
+            30
+          ]
+        }
+      ],
+      "derivation": {
+        "automatic_axis_guessing": false,
+        "derivation_id": "routing-oracle.explicit-input-normalization.v1",
+        "operation": "id_bound_axis_normalization",
+        "outcome_dependent_filtering": false,
+        "script_sha256": "32862e31adab4c3b3dc47c081a4131b389f06d9719116ffccab6a6b16ddc00e7"
+      },
+      "file_sha256": "7f35ae5751057b167de876a3fb5fd9513820e01532b09a955a0825d4edda3c1c",
+      "format": "npz_no_pickle",
+      "identity_arrays": {
+        "draw_ids": "draw_ids",
+        "model_ids": "model_ids",
+        "query_ids": "query_ids"
+      },
+      "logical_path": "artifacts/frozen_inputs/scorer_channels/gpqa_diamond_fixed_tensor_v1.npz",
+      "ordered_draw_ids": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29
+      ],
+      "ordered_draw_ids_sha256": "4c61b32cb0cbba47f5d2aa3fcff7db120855846640840c592a4ed087d074e771",
+      "ordered_model_ids": [
+        "mistralai/Mistral-7B-Instruct-v0.3",
+        "deepseek-ai/DeepSeek-R1-Distill-Qwen-7B",
+        "Qwen/Qwen2.5-7B-Instruct-AWQ",
+        "Qwen/Qwen2.5-14B-Instruct-AWQ",
+        "Qwen/Qwen2.5-32B-Instruct-AWQ",
+        "microsoft/phi-4",
+        "allenai/OLMo-2-1124-7B-Instruct",
+        "01-ai/Yi-1.5-9B-Chat",
+        "ibm-granite/granite-3.3-8b-instruct",
+        "google/gemma-2-9b-it",
+        "meta-llama/Llama-3.1-8B-Instruct"
+      ],
+      "ordered_model_ids_sha256": "f7e2dfe5a7396b12450b3bb4847607494a21ee7679707f31515f3d92b6c0928f",
+      "ordered_query_ids_sha256": "304f0878ec012b49580468a23fce8bb7b534dfd929b3727c822b8cfe055e6506",
+      "shape": [
+        11,
+        198,
+        30
+      ],
+      "size_bytes": 205690,
+      "source_lineage": [
+        {
+          "logical_source_id": "gpqa_rescore_tensor_v2",
+          "role": "source_score_tensor",
+          "sha256": "c3f18c96d5145c1966bff85028ccf8322d6a475086c28062de0a7e7146585d73"
+        },
+        {
+          "logical_source_id": "gpqa_rescore_tensor_v2.evidence",
+          "role": "scorer_receipt",
+          "sha256": "a759ac0ad867cf10add3d290474845f4cab8c947f990c62fa2a7c8b61c053771"
+        }
+      ],
+      "view_id": "gpqa_diamond_fixed_tensor_v1"
+    }
+  ]
+}

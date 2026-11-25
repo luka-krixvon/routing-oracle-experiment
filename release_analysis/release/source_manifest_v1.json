@@ -1,0 +1,438 @@
+{
+  "entries": [
+    {
+      "logical_path": ".dockerignore",
+      "role": "container",
+      "sha256": "505665887fe259a905e773af5fb724176d32726d7854b10693509886a46cb67f",
+      "size_bytes": 56
+    },
+    {
+      "logical_path": "CHANGELOG.md",
+      "role": "documentation",
+      "sha256": "fdd3ac20c5138e66a8842bb77cf39ac785f40344c6efeec0b9cd45b8aa15b961",
+      "size_bytes": 2136
+    },
+    {
+      "logical_path": "CLAIM_TO_EXPERIMENT_MATRIX.md",
+      "role": "scientific_specification",
+      "sha256": "4d18bbf810c5b59191e4a293be9dac083f861ab11a1e8e5b198db0cdde65ca3a",
+      "size_bytes": 6337
+    },
+    {
+      "logical_path": "Dockerfile",
+      "role": "container",
+      "sha256": "26f5403fdcb127512839c1c204cf95debb844ee455746dc5cf56ee4ccb63af4f",
+      "size_bytes": 827
+    },
+    {
+      "logical_path": "EXPERIMENT_RATIONALE.md",
+      "role": "scientific_specification",
+      "sha256": "763ba0c6b3d2a333a7dfb7ea38fe92db84d2e0c46846a86034f78b7f9a251764",
+      "size_bytes": 9415
+    },
+    {
+      "logical_path": "LICENSE.anonymous",
+      "role": "license",
+      "sha256": "2c14d7ac4ef207357073eabef1bc7f65853ab248237550a5542a59ba677f8ade",
+      "size_bytes": 1075
+    },
+    {
+      "logical_path": "README.md",
+      "role": "documentation",
+      "sha256": "436325f18805a9158e2e4f637c3c27bc137cb0aea03e3a4820024c6a35cf52c6",
+      "size_bytes": 9221
+    },
+    {
+      "logical_path": "configs/analysis_contract_v1.json",
+      "role": "contract",
+      "sha256": "1e3344692b14fd4730a9bef5ae2fe7e9ab5e45254236e67001a0b86c5a8d2779",
+      "size_bytes": 16716
+    },
+    {
+      "logical_path": "configs/reviewed_source_paths_v1.json",
+      "role": "path_control",
+      "sha256": "650103cbdfef5637f2c931da2bf775ed573a350e79567d5ece86f544dfac082a",
+      "size_bytes": 5752
+    },
+    {
+      "logical_path": "configs/source_bindings_v1.json",
+      "role": "contract",
+      "sha256": "9518d061a1ef4bb3a8ea35f6e2aeceb7bc41fd331d38c299afc107fd8f5be187",
+      "size_bytes": 7972
+    },
+    {
+      "logical_path": "pyproject.toml",
+      "role": "package_metadata",
+      "sha256": "a0cdc9c73094c57ca69b50bcfb3596aa8a190af71df5cbf1f230d632a2dc65b8",
+      "size_bytes": 661
+    },
+    {
+      "logical_path": "release/REVIEW_SCOPE.md",
+      "role": "documentation",
+      "sha256": "b1942aaa14220a4a7765cedd6079ba27d2cf499ecba3ce62711a35b31d6a0a22",
+      "size_bytes": 2800
+    },
+    {
+      "logical_path": "release/release_policy_v1.json",
+      "role": "private_release_policy",
+      "sha256": "21f604723c20d7bff4c5d85e9481ef981fc48e817a033ac9e8e4ddb51b39312e",
+      "size_bytes": 877
+    },
+    {
+      "logical_path": "requirements.lock",
+      "role": "dependency_lock",
+      "sha256": "0de63c117c8eb4b0582dfb6feae4c34af326e6bb59f06bc2d2bc8548a6314111",
+      "size_bytes": 1694
+    },
+    {
+      "logical_path": "schemas/analysis_contract_v1.schema.json",
+      "role": "schema",
+      "sha256": "487cd69e763d0aa5376683a18aee6a72cae63ebe754f07a9ffac05e4f9aa04f6",
+      "size_bytes": 22109
+    },
+    {
+      "logical_path": "schemas/analysis_receipt_v1.schema.json",
+      "role": "schema",
+      "sha256": "00482ca4d2748079afe83a54e95b4f8a517d16a39bdab387c4bde850b963bfdb",
+      "size_bytes": 3583
+    },
+    {
+      "logical_path": "schemas/anonymous_allowlist_v1.schema.json",
+      "role": "schema",
+      "sha256": "c0ba94f4f3fbff729ca4f9285c88827aec5cfe1836f16f07d4741f0164cb0bba",
+      "size_bytes": 1618
+    },
+    {
+      "logical_path": "schemas/anonymous_bundle_manifest_v1.schema.json",
+      "role": "schema",
+      "sha256": "b6080e8ffe608fb513abf8b56540bab1b2fea3bc9e752315fe35a9adc5e6f732",
+      "size_bytes": 2950
+    },
+    {
+      "logical_path": "schemas/finite_k_record_v1.schema.json",
+      "role": "schema",
+      "sha256": "cf3e1418c905efca241bc3e4e78c182493f45cf8d0e3af2bd129422e2105f877",
+      "size_bytes": 1737
+    },
+    {
+      "logical_path": "schemas/frozen_input_manifest_v1.schema.json",
+      "role": "schema",
+      "sha256": "b1a52d4ac30463f098940ce4eb71c027b1725cbda61eebbc48475b4e994f689a",
+      "size_bytes": 8142
+    },
+    {
+      "logical_path": "schemas/release_policy_v1.schema.json",
+      "role": "schema",
+      "sha256": "82a8794324cd0ae01830d8dc4d12b91006c99b4f5b2087842aaec90091831090",
+      "size_bytes": 1030
+    },
+    {
+      "logical_path": "schemas/review_authorization_v1.schema.json",
+      "role": "schema",
+      "sha256": "2f8a67bd01e9fca8741d6ef0d3bb78d3d4a57bf716fb55dda4113f1027921893",
+      "size_bytes": 2379
+    },
+    {
+      "logical_path": "schemas/review_snapshot_v1.schema.json",
+      "role": "schema",
+      "sha256": "baed4c333cae92b4663792e887f2ba270e245a0f4b326f270fde4c33fcb29904",
+      "size_bytes": 2070
+    },
+    {
+      "logical_path": "schemas/reviewed_source_paths_v1.schema.json",
+      "role": "schema",
+      "sha256": "421b599f0fc5564e5afe8b26bff4c1f2f5cace4bd9a60f37ebd1103bdce7bd11",
+      "size_bytes": 1062
+    },
+    {
+      "logical_path": "schemas/scientific_results_v1.schema.json",
+      "role": "schema",
+      "sha256": "029dab9d3c52c44afd3cc6a14105f1a785518bffed731431768a4cfd74817a43",
+      "size_bytes": 11504
+    },
+    {
+      "logical_path": "schemas/source_bindings_v1.schema.json",
+      "role": "schema",
+      "sha256": "54c0817ad68be2a5352c310d1d78beed0ff4b73ce3f7183b116f173216fd717c",
+      "size_bytes": 4661
+    },
+    {
+      "logical_path": "schemas/source_manifest_v1.schema.json",
+      "role": "schema",
+      "sha256": "8bc68888b843e44d60862e6a1bbac669d5f56d0f1e78fcdd97c27d47c76972b2",
+      "size_bytes": 1491
+    },
+    {
+      "logical_path": "schemas/subpool_record_v1.schema.json",
+      "role": "schema",
+      "sha256": "30e8ba06bd6d9c9fe41d8a32d5e4f416cade184eff0a5824df732746e2efa7d7",
+      "size_bytes": 2150
+    },
+    {
+      "logical_path": "src/routing_oracle_audit/__init__.py",
+      "role": "source",
+      "sha256": "1c62a3ae87f2745af9cf9f2474c478124ab5a97056cc1b75a01ac14761fc728a",
+      "size_bytes": 104
+    },
+    {
+      "logical_path": "src/routing_oracle_audit/__main__.py",
+      "role": "source",
+      "sha256": "c62d623524e1424fb4cd3716e9e9b3ec224072a1eb7b7434e07a76a3bf828ddd",
+      "size_bytes": 166
+    },
+    {
+      "logical_path": "src/routing_oracle_audit/analysis.py",
+      "role": "source",
+      "sha256": "3589a7ab346e71af51cac621fbaa34876ff9aef24c3328e9119832c630e88c4e",
+      "size_bytes": 15468
+    },
+    {
+      "logical_path": "src/routing_oracle_audit/atomic.py",
+      "role": "source",
+      "sha256": "46df3cae54e3a9217d299f816a482edb65bf6e6b34e7341cf12bf97c33c89725",
+      "size_bytes": 2798
+    },
+    {
+      "logical_path": "src/routing_oracle_audit/authorization_types.py",
+      "role": "source",
+      "sha256": "7326754ea6b0048446585ab87398885349ea1ae1e3a213dd489fd9a6005fbea0",
+      "size_bytes": 1348
+    },
+    {
+      "logical_path": "src/routing_oracle_audit/canonical.py",
+      "role": "source",
+      "sha256": "259139a486121487bc655c61e574178558a0730267de575332f6986258dbbb99",
+      "size_bytes": 3179
+    },
+    {
+      "logical_path": "src/routing_oracle_audit/cli.py",
+      "role": "source",
+      "sha256": "35aa2d78277578f6d74d471d745bd0c381b38d98a900a32fb201b31198aae6f9",
+      "size_bytes": 33877
+    },
+    {
+      "logical_path": "src/routing_oracle_audit/contract.py",
+      "role": "source",
+      "sha256": "32a3f6a0d74019fd3e5bfbe258fab8d3fce2284c39a4bcc4dfcb14ee942916e4",
+      "size_bytes": 12190
+    },
+    {
+      "logical_path": "src/routing_oracle_audit/coupling.py",
+      "role": "source",
+      "sha256": "e84a150c4f14819be4b3cfa2dca45552f1dd18e4bad44b0c9c816581f1192bb6",
+      "size_bytes": 4466
+    },
+    {
+      "logical_path": "src/routing_oracle_audit/errors.py",
+      "role": "source",
+      "sha256": "b707e55cd63420bc1793b9988ceb1f5b491f74fdd49e14921769687a0df4124a",
+      "size_bytes": 2349
+    },
+    {
+      "logical_path": "src/routing_oracle_audit/estimands.py",
+      "role": "source",
+      "sha256": "2790b4174fa7261418aea25bad2276a854b4aa5d89d9b2624b2471e310bd92db",
+      "size_bytes": 6140
+    },
+    {
+      "logical_path": "src/routing_oracle_audit/finite_k.py",
+      "role": "source",
+      "sha256": "f3d611d1e75fb928feb51ee58418a7700208b8bc686f79e6ce58a86c22b0613b",
+      "size_bytes": 7219
+    },
+    {
+      "logical_path": "src/routing_oracle_audit/input_builder.py",
+      "role": "source",
+      "sha256": "32862e31adab4c3b3dc47c081a4131b389f06d9719116ffccab6a6b16ddc00e7",
+      "size_bytes": 26068
+    },
+    {
+      "logical_path": "src/routing_oracle_audit/io.py",
+      "role": "source",
+      "sha256": "c52e1b610200107680b10f6c8c1cbfcbe71fb04abd29b29f21724212f6eab725",
+      "size_bytes": 27928
+    },
+    {
+      "logical_path": "src/routing_oracle_audit/named_policy.py",
+      "role": "source",
+      "sha256": "1b18ed885846cf14a88966b20f9ba0a07414ca5d678f6e53677fb66d3f6ea870",
+      "size_bytes": 3525
+    },
+    {
+      "logical_path": "src/routing_oracle_audit/packaging.py",
+      "role": "source",
+      "sha256": "7ca824aab4d4ddd6679f8e2bf36a23974301a487875a64cac8c4120aa709650e",
+      "size_bytes": 50106
+    },
+    {
+      "logical_path": "src/routing_oracle_audit/pool_sensitivity.py",
+      "role": "source",
+      "sha256": "913b3056b40479314ca81a8e15c0ce9a7d2e40a9af39efcc5aadea5dfde7ef6d",
+      "size_bytes": 8594
+    },
+    {
+      "logical_path": "src/routing_oracle_audit/receipts.py",
+      "role": "source",
+      "sha256": "61568c6b3d513074c8b7896c52f672ef5762571825a06a0bb8997077cfd2701b",
+      "size_bytes": 11637
+    },
+    {
+      "logical_path": "src/routing_oracle_audit/recompute.py",
+      "role": "source",
+      "sha256": "e8ae14716f08916e58341d5feb4414d8b52e571341b15be27f5fd3e7d329eae7",
+      "size_bytes": 17269
+    },
+    {
+      "logical_path": "src/routing_oracle_audit/render.py",
+      "role": "source",
+      "sha256": "7408547fd42a53ee7a71ee246c3a7d915b778ea1a60b805fe7bdc146b8954680",
+      "size_bytes": 9544
+    },
+    {
+      "logical_path": "src/routing_oracle_audit/review.py",
+      "role": "source",
+      "sha256": "c8c8726cfe05416178baf8b6f1c029f43f2efd7e115fdd1768eeac809231b670",
+      "size_bytes": 15034
+    },
+    {
+      "logical_path": "src/routing_oracle_audit/runner.py",
+      "role": "source",
+      "sha256": "3eeee969f8f6fe7491f05deacb71af9187996ed95daad96998b0591c3158ba39",
+      "size_bytes": 30541
+    },
+    {
+      "logical_path": "src/routing_oracle_audit/scorer_sensitivity.py",
+      "role": "source",
+      "sha256": "3563b3b3f45cfd75e5c6de6f4e2e595d70103861d65f226c97cb96be664235ae",
+      "size_bytes": 3498
+    },
+    {
+      "logical_path": "src/routing_oracle_audit/serialization.py",
+      "role": "source",
+      "sha256": "b21fd67937724e1b5fb202f66b5cddfa5cb8156e6888a8cd27a61a4dc311f686",
+      "size_bytes": 4002
+    },
+    {
+      "logical_path": "src/routing_oracle_audit/source_integrity.py",
+      "role": "source",
+      "sha256": "88def6c85ff63b32922bd647ce93be8867e05500032624d08b34615da20dfe7a",
+      "size_bytes": 16959
+    },
+    {
+      "logical_path": "src/routing_oracle_audit/summaries.py",
+      "role": "source",
+      "sha256": "bfb35092cc6b2764ae9c0d31cdf4a7f83884ea1f09574cfb2e724117f367dd3e",
+      "size_bytes": 4387
+    },
+    {
+      "logical_path": "src/routing_oracle_audit/verification.py",
+      "role": "source",
+      "sha256": "d67753a452532b1ba280bb56591643d356eeb73ca4edc5067369bf2f14ec2b8a",
+      "size_bytes": 21778
+    },
+    {
+      "logical_path": "tests/fixtures/identity_negative/.gitkeep",
+      "role": "test_fixture",
+      "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+      "size_bytes": 1
+    },
+    {
+      "logical_path": "tests/fixtures/identity_positive/.gitkeep",
+      "role": "test_fixture",
+      "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+      "size_bytes": 1
+    },
+    {
+      "logical_path": "tests/test_cli.py",
+      "role": "test",
+      "sha256": "1287a74ccc78619e1b94a2d4cebf8662de6ea1dc66aa011e553c0b293b1b899d",
+      "size_bytes": 3459
+    },
+    {
+      "logical_path": "tests/test_contract.py",
+      "role": "test",
+      "sha256": "f69bc0343434c1ef1eb03af472d5eeaa9a50be0cb7d4fd644720dd5223e84be1",
+      "size_bytes": 3692
+    },
+    {
+      "logical_path": "tests/test_couplings.py",
+      "role": "test",
+      "sha256": "3c615c28fe556b51cb002a39cb49f5fca6832be1b1a17cd3ad7bbc1c930e839f",
+      "size_bytes": 5651
+    },
+    {
+      "logical_path": "tests/test_determinism.py",
+      "role": "test",
+      "sha256": "e4ac8e40e73dc8629e9126834e22575bb4302de5297b6585d9bc2c0a7bcede6b",
+      "size_bytes": 8082
+    },
+    {
+      "logical_path": "tests/test_estimands.py",
+      "role": "test",
+      "sha256": "b87842fd7a9e6581f93999f5a4941d6937534769a704714ab2d69b1eb46c991b",
+      "size_bytes": 3478
+    },
+    {
+      "logical_path": "tests/test_fail_closed.py",
+      "role": "test",
+      "sha256": "b155347aea752ebd4d9be4c30b8e7ced9294061ac9e701f83a3dd81b070c2afb",
+      "size_bytes": 6791
+    },
+    {
+      "logical_path": "tests/test_finite_k.py",
+      "role": "test",
+      "sha256": "e03775d999a6436df5ae21e91375b1fba4bb0f86741be0caac5d01ce9fe035ac",
+      "size_bytes": 3813
+    },
+    {
+      "logical_path": "tests/test_io_identity.py",
+      "role": "test",
+      "sha256": "6dbea470505dd5639f7bbb2f809297b7c50e69c68f16ebb6885f9dfb70bae0c2",
+      "size_bytes": 8181
+    },
+    {
+      "logical_path": "tests/test_named_policy.py",
+      "role": "test",
+      "sha256": "fef5761b8b61c8706be8e5d6f90adf260bddb9f01cd67721e2603c5581eb8aa3",
+      "size_bytes": 2163
+    },
+    {
+      "logical_path": "tests/test_output_verification.py",
+      "role": "test",
+      "sha256": "e33ffb27d3aec16a2e22e35dfe424ea0fb9757b313010e3653b810cd4f552536",
+      "size_bytes": 4196
+    },
+    {
+      "logical_path": "tests/test_packaging.py",
+      "role": "test",
+      "sha256": "aef35d94bb4fafe0f9e91c6e9ac6c0f6690a09639687e3b61a4a113ea6a75bb8",
+      "size_bytes": 22877
+    },
+    {
+      "logical_path": "tests/test_pool_enumeration.py",
+      "role": "test",
+      "sha256": "07816cab01c682a96e2964c53f377b4930eb3a76f2be61c74625c6575bb2651a",
+      "size_bytes": 3963
+    },
+    {
+      "logical_path": "tests/test_review_authorization.py",
+      "role": "test",
+      "sha256": "575caaf9c19d1b02e7dc429fd66c2036d7f9f1515c1ec71181cb8a0683cab6b0",
+      "size_bytes": 12084
+    },
+    {
+      "logical_path": "tests/test_scorer_sensitivity.py",
+      "role": "test",
+      "sha256": "d28571c37ac4b76ce509bc402524773b7f6b46ac8556f096fde24de1e9c0e4bb",
+      "size_bytes": 1487
+    },
+    {
+      "logical_path": "tests/test_source_integrity.py",
+      "role": "test",
+      "sha256": "d87f25b3a1cc5c5bc8f20a6cec24f0991ef2c3bfe4c6733896b431708cc0ef6c",
+      "size_bytes": 3161
+    }
+  ],
+  "manifest_id": "routing-oracle-reviewed-source-v1",
+  "schema_version": "routing-oracle.source-manifest.v1"
+}

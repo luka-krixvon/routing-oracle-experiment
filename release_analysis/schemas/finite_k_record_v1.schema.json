@@ -1,0 +1,34 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://anonymous.invalid/routing-oracle/finite_k_record_v1.schema.json",
+  "title": "Routing-oracle frozen finite-k record v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version", "benchmark_id", "channel_id", "permutation_index", "k",
+    "model_count", "query_count", "product_coupling_id",
+    "product_union_plugin_mean", "single_commit_ceiling_plugin_mean",
+    "absolute_product_premium_plugin_mean", "frechet_identification_width_mean",
+    "paired_index_coupling_id", "paired_index_union_descriptive_mean"
+  ],
+  "properties": {
+    "schema_version": {"const": "routing-oracle.finite-k-record.v1"},
+    "benchmark_id": {"enum": ["gsm8k", "math500", "gpqa_diamond"]},
+    "channel_id": {"$ref": "#/$defs/id"},
+    "permutation_index": {"type": "integer", "minimum": 0, "maximum": 7},
+    "k": {"enum": [1, 2, 5, 10, 15, 20, 25, 30]},
+    "model_count": {"const": 11},
+    "query_count": {"type": "integer", "minimum": 1},
+    "product_coupling_id": {"const": "independent_product_of_empirical_marginals"},
+    "product_union_plugin_mean": {"$ref": "#/$defs/probability"},
+    "single_commit_ceiling_plugin_mean": {"$ref": "#/$defs/probability"},
+    "absolute_product_premium_plugin_mean": {"$ref": "#/$defs/probability"},
+    "frechet_identification_width_mean": {"$ref": "#/$defs/probability"},
+    "paired_index_coupling_id": {"const": "archived_same_draw_index_engineering_pairing"},
+    "paired_index_union_descriptive_mean": {"$ref": "#/$defs/probability"}
+  },
+  "$defs": {
+    "id": {"type": "string", "minLength": 1, "maxLength": 256},
+    "probability": {"type": "number", "minimum": 0, "maximum": 1}
+  }
+}

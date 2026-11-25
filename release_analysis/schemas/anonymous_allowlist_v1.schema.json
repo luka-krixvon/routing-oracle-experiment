@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://anonymous.invalid/routing-oracle/schemas/anonymous_allowlist_v1.schema.json",
+  "title": "Anonymous bundle exact allowlist v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "bundle_id", "status", "entries"],
+  "properties": {
+    "schema_version": {"const": "routing-oracle.anonymous-allowlist.v1"},
+    "bundle_id": {"$ref": "#/$defs/id"},
+    "status": {"enum": ["REVIEW_PENDING", "FROZEN"]},
+    "entries": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["logical_path", "decoder", "sha256"],
+        "properties": {
+          "logical_path": {"$ref": "#/$defs/relativePath"},
+          "decoder": {
+            "enum": [
+              "utf8_text_v1",
+              "json_utf8_v1",
+              "numeric_npz_v1",
+              "frozen_input_npz_v1",
+              "static_svg_v1",
+              "png_no_text_v1"
+            ]
+          },
+          "sha256": {"$ref": "#/$defs/sha256"}
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"status": {"const": "FROZEN"}}, "required": ["status"]},
+      "then": {"properties": {"entries": {"minItems": 1}}}
+    }
+  ],
+  "$defs": {
+    "id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9._-]*$"},
+    "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "relativePath": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^(?!/)(?!.*(?:^|/)\\.\\.(?:/|$))(?!.*\\\\)(?!.*[\\u0000-\\u001f\\u007f])[^\\s]+$"
+    }
+  }
+}

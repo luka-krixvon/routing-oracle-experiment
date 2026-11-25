@@ -1,0 +1,73 @@
+{
+  "analysis_id": "routing-oracle.fixed-tensor-audit.v1",
+  "contract": {
+    "contract_id": "routing-oracle-fixed-tensor-audit-v1",
+    "logical_path": "configs/analysis_contract_v1.json",
+    "path_base": "release_root",
+    "sha256": "1e3344692b14fd4730a9bef5ae2fe7e9ab5e45254236e67001a0b86c5a8d2779"
+  },
+  "deterministic_parameters": {
+    "finite_k_permutation_payload_sha256": "23181dbae7b85aec8622148e78c817d77bbb35221c9e6d2d4c6d0d63fe676ed3",
+    "json_encoding": "utf8_sort_keys_indent2_trailing_lf_allow_nan_false",
+    "jsonl_encoding": "utf8_sort_keys_compact_one_lf_per_record",
+    "query_weight_policy": "equal_within_each_benchmark"
+  },
+  "input_manifest": {
+    "logical_path": "artifacts/frozen_inputs/input_manifest.json",
+    "manifest_id": "routing-oracle-frozen-inputs-v1",
+    "path_base": "release_root",
+    "sha256": "a7c08b3ad70d7cf0fc84696e008ab7582f3d8326df91cde29b42c6e0fa267aa8"
+  },
+  "receipt_id": "routing-oracle.analysis-receipt.v1",
+  "schema_version": "routing-oracle.analysis-receipt.v1",
+  "scientific_results": [
+    {
+      "logical_path": "figures/core_metrics.svg",
+      "path_base": "receipt_directory",
+      "result_id": "routing-oracle.core-metrics-figure.v1",
+      "sha256": "1c433e324e97bc14c0461462364912c978795b00474455effa38b0d6ba52c5e3"
+    },
+    {
+      "logical_path": "tables/core_metrics.tex",
+      "path_base": "receipt_directory",
+      "result_id": "routing-oracle.core-metrics-table.v1",
+      "sha256": "342dca63f9c8f0d777dfc760987cace57009b0ab0ef7ab9590902bab77758ae2"
+    },
+    {
+      "logical_path": "finite_k_results.jsonl",
+      "path_base": "receipt_directory",
+      "result_id": "routing-oracle.finite-k-results.v1",
+      "sha256": "c7ccd8800e4d462e1cfb784c743139b88f54e9543a599f4d5fb254020a6695df"
+    },
+    {
+      "logical_path": "figures/robustness.svg",
+      "path_base": "receipt_directory",
+      "result_id": "routing-oracle.robustness-figure.v1",
+      "sha256": "606ab7282f666319b6f97d9ba54c125c7c59d43209d08a41bdb1ae7002da0b2a"
+    },
+    {
+      "logical_path": "scientific_results.json",
+      "path_base": "receipt_directory",
+      "result_id": "routing-oracle.scientific-results.v1",
+      "sha256": "b95afa09e4b46f13fc3b2d18aab8580f660bfdd65c1c6caabc781f00f754536f"
+    },
+    {
+      "logical_path": "tables/scorer_sensitivity.tex",
+      "path_base": "receipt_directory",
+      "result_id": "routing-oracle.scorer-sensitivity-table.v1",
+      "sha256": "48e09ad86a2a1f0a609a391f5f59a53cdc5769364ec86a16df87a93e820251fe"
+    },
+    {
+      "logical_path": "subpool_results.jsonl",
+      "path_base": "receipt_directory",
+      "result_id": "routing-oracle.subpool-results.v1",
+      "sha256": "f3adb55a9b30999770aa63b75a031f5f98ab29136419727b94dc15ae447393c2"
+    }
+  ],
+  "source_manifest": {
+    "logical_path": "release/source_manifest_v1.json",
+    "manifest_id": "routing-oracle-reviewed-source-v1",
+    "path_base": "release_root",
+    "sha256": "95a01ca64684e57edcfcd8d892686a86ee1086d822681ff815e4e7d8efb39fe6"
+  }
+}

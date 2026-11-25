@@ -1,0 +1,38 @@
+{
+  "schema_version": "routing-oracle.release-policy.v1",
+  "policy_id": "routing-oracle-double-blind-v1",
+  "forbidden_literals": [
+    "luka-krixvon",
+    "withdrawn",
+    "public_draft",
+    "recoverable_share",
+    "best_of_k_recoverability",
+    "recoverable_specialist_advantage",
+    "same_data_best_of_k_recoverability"
+  ],
+  "forbidden_path_components": [
+    ".git",
+    ".DS_Store",
+    ".idea",
+    ".vscode",
+    "__pycache__"
+  ],
+  "forbidden_path_fragments": [
+    "claude",
+    "review_notes",
+    "review_scope",
+    "reviewer_response",
+    "adjudication",
+    "claim_to_experiment_matrix.md",
+    "experiment_rationale.md"
+  ],
+  "private_review_markers": [
+    "CLAUDE_STATIC_REVIEW",
+    "CLAUDE_CODE_REVIEW",
+    "FINAL_VERDICT:",
+    "READY_FOR_VM_AFTER_P1_FIXES",
+    "NOT_READY_FOR_VM",
+    "REVIEW_SNAPSHOT_ID:",
+    "REVIEW_SNAPSHOT_SHA256:"
+  ]
+}
