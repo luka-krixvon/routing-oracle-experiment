@@ -1,7 +1,7 @@
 {
   "generated_utc": "2026-07-01T02:51:11+00:00",
   "hardware": {
-    "hostname": "gpu-worker-A",
+    "hostname": "[redacted]",
     "os": "Linux-6.8.0-124-generic-x86_64-with-glibc2.39",
     "os_release": "Ubuntu 24.04.4 LTS",
     "cpu_model": "AMD EPYC 7J13 64-Core Processor",
@@ -59,7 +59,7 @@
   },
   "python_ml": {
     "python_version": "3.12.3",
-    "python_executable": "~/roe-venv/bin/python3",
+    "python_executable": "[redacted]",
     "pip_version": "26.1.2",
     "conda_env": null,
     "packages": {
