@@ -6,7 +6,7 @@ authors:
   - family-names: Chen
     given-names: Teng-Ruei
     orcid: "https://orcid.org/0000-0001-8995-334X"
-    affiliation: "Krixvon, Taipei, Taiwan"
+    affiliation: "Krixvon, Taipei, Taiwan; BiiLabs, Taipei, Taiwan"
     email: ymchen.bi04g@g2.nctu.edu.tw
 repository-code: "https://github.com/luka-krixvon/routing-oracle-experiment"
 version: "2.0.0"
