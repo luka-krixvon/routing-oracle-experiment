@@ -2,11 +2,11 @@
 
 ## Coupling, Scorer Choice, and Single-Commit Ceilings
 
-**Accepted at TMLR with minor revision (25 November 2026).** The final
-(camera-ready) version is forthcoming; until it is published, the dated
-27 September 2026 preprint below is the current author-named manuscript.
-The [arXiv record](https://arxiv.org/abs/2607.03436) now shows the replacement
-(v3). **Release v2.0.0 adds the analysis implementation** that produced the
+**Published in Transactions on Machine Learning Research (12/2026).** The
+published version is on
+[OpenReview](https://openreview.net/forum?id=4AcZwTNDJq); the
+[arXiv record](https://arxiv.org/abs/2607.03436) is the preprint-series entry.
+**Release v2.0.0 adds the analysis implementation** that produced the
 paper's numbers, in [`release_analysis/`](release_analysis/).
 
 > **Start with the dated materials below.** The top-level `src/`, `scripts/`,
@@ -19,7 +19,7 @@ paper's numbers, in [`release_analysis/`](release_analysis/).
 
 | File | Purpose |
 |---|---|
-| [Author-named preprint](releases/2026-09-27/routing-oracle-preprint.pdf) | Current manuscript, including the retrospective policy illustration and limited human check. |
+| [Author-named preprint](releases/2026-09-27/routing-oracle-preprint.pdf) | Review-stage manuscript of 27 September 2026, including the retrospective policy illustration and limited human check. The published TMLR version supersedes it. |
 | [Manuscript source](releases/2026-09-27/routing-oracle-source.zip) | LaTeX source, bibliography, and manuscript assets; **not analysis source code**. |
 | [Numerical evidence](releases/2026-09-27/routing-oracle-evidence.zip) | Byte-identical copy of the anonymous supplementary evidence submitted with the revision. |
 | [SHA-256 checksums](releases/2026-09-27/SHA256SUMS) | File-integrity checks for the dated artifacts. |
@@ -149,11 +149,21 @@ as documentation for the September 2026 manuscript.
 
 > Teng-Ruei Chen. 2026. *What Does a Routing Oracle Measure Under Stochastic
 > Decoding? Coupling, Scorer Choice, and Single-Commit Ceilings.*
-> Transactions on Machine Learning Research. Accepted with minor revision;
-> final version forthcoming. https://openreview.net/forum?id=4AcZwTNDJq
+> Transactions on Machine Learning Research. https://openreview.net/forum?id=4AcZwTNDJq
+
+```bibtex
+@article{chen2026what,
+  title={What Does a Routing Oracle Measure Under Stochastic Decoding? Coupling, Scorer Choice, and Single-Commit Ceilings},
+  author={Teng-Ruei Chen},
+  journal={Transactions on Machine Learning Research},
+  issn={2835-8856},
+  year={2026},
+  url={https://openreview.net/forum?id=4AcZwTNDJq}
+}
+```
 
 [CITATION.cff](CITATION.cff) carries the same reference. The
-[arXiv record](https://arxiv.org/abs/2607.03436) remains the preprint-series
+[arXiv record](https://arxiv.org/abs/2607.03436) is the preprint-series
 entry.
 
 ## Licensing

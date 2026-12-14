@@ -20,6 +20,7 @@ preferred-citation:
       given-names: Teng-Ruei
       orcid: "https://orcid.org/0000-0001-8995-334X"
   journal: "Transactions on Machine Learning Research"
+  issn: "2835-8856"
   year: 2026
+  month: 12
   url: "https://openreview.net/forum?id=4AcZwTNDJq"
-  notes: "Accepted with minor revision on 25 November 2026; final version forthcoming."
