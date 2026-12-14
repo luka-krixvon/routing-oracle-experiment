@@ -6,6 +6,7 @@
 published version is on
 [OpenReview](https://openreview.net/forum?id=4AcZwTNDJq); the
 [arXiv record](https://arxiv.org/abs/2607.03436) is the preprint-series entry.
+A [video summary](https://youtu.be/k78QqQo13PY) of the paper is on YouTube.
 **Release v2.0.0 adds the analysis implementation** that produced the
 paper's numbers, in [`release_analysis/`](release_analysis/).
 
